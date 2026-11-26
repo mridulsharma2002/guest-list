@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vote on the List</title>
+<meta name="description" content="Students, parents and teachers each pick which apps should work during school hours. See where everyone already agrees.">
+<meta property="og:title" content="Vote on the list">
+<meta property="og:description" content="Which apps should work during school hours? Students, parents and teachers each pick, and you see where everyone agrees.">
+<meta property="og:image" content="https://brick.mridulmerges.ca/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#c2452d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+  .res{display:grid;gap:12px;margin-top:14px}
+  .r{display:grid;grid-template-columns:132px minmax(0,1fr);gap:4px 12px;align-items:center}
+  @media (max-width:480px){.r{grid-template-columns:1fr}}
+  .r .lab{font-weight:600;font-size:15px;display:flex;gap:8px;align-items:center}
+  .r .lab .tick{font-family:var(--mono);font-size:11px;color:var(--ok);font-weight:500}
+  .bars{display:grid;gap:3px}
+  .bar{display:grid;grid-template-columns:62px minmax(0,1fr) 38px;gap:8px;align-items:center;font-size:12px;color:var(--muted)}
+  .track{height:8px;background:var(--sunk);border-radius:99px;overflow:hidden}
+  .track i{display:block;height:100%;border-radius:99px;background:var(--role)}
+  .student{--role:#4f7cff}.parent{--role:#e0a23a}.teacher{--role:#2f9e72}
+  .num{font-family:var(--mono);text-align:right}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}
+  .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--role);margin-right:6px;vertical-align:-1px}
+  .agree{background:var(--ok-bg);border:1px solid var(--ok);border-radius:14px;padding:14px 16px;margin-top:6px}
+  .share{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+  .codebox{font-family:var(--mono);font-size:22px;letter-spacing:.18em;background:var(--sunk);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+  .err{color:var(--no);font-size:14px;margin:10px 0 0;min-height:1em}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="./">Brick Mode</a>
+
+  <div id="start" class="hidden">
+    <h1>Vote on the list</h1>
+    <p class="lede">The real fight isn't phone or no phone. It's <strong>who writes the list</strong>. So let everyone write one. Start a vote, share the link, and see which apps students, parents and teachers already agree on.</p>
+    <section class="panel" style="margin-top:28px">
+      <h2>Start a vote</h2>
+      <label class="field" style="margin:10px 0 14px">Question (optional)<input type="text" id="title" maxlength="60" placeholder="What should work during school hours?"></label>
+      <button class="btn brick" id="create" type="button">Start a vote</button>
+      <p class="err" id="createErr"></p>
+    </section>
+    <section class="panel">
+      <h2>Got a code?</h2>
+      <div class="row" style="margin-top:10px;flex-wrap:nowrap">
+        <input type="text" id="join" maxlength="6" placeholder="ABC234" autocapitalize="characters" autocomplete="off" spellcheck="false" style="text-transform:uppercase;letter-spacing:.12em;max-width:180px">
+        <button class="btn ghost" id="joinBtn" type="button">Join</button>
+      </div>
+    </section>
+    <p class="muted" style="font-size:14px">No sign-in, no names. A vote is just a role and a list of apps.</p>
+  </div>
+
+  <div id="poll" class="hidden">
+    <h1 id="ptitle">…</h1>
+    <div class="share">
+      <span class="codebox" id="pcode">------</span>
+      <button class="btn ghost" id="shareBtn" type="button">Share the link</button>
+      <span class="muted" id="copied" style="font-size:14px"></span>
+    </div>
+
+    <section class="panel" style="margin-top:24px" id="ballot">
+      <h2 id="ballotH">Your list</h2>
+      <p class="muted" style="margin:0 0 12px;font-size:14px">I am a…</p>
+      <div class="seg" role="group" aria-label="I am a" id="roles" style="margin-bottom:18px"></div>
+      <p class="muted" style="margin:0 0 10px;font-size:14px">Which apps should work during school hours? Tap to let them in.</p>
+      <div class="chips" id="apps" role="group" aria-label="Apps"></div>
+      <div class="row" style="margin-top:18px"><button class="btn brick" id="send" type="button" disabled>Send my list</button><span class="muted" id="sent" style="font-size:14px"></span></div>
+      <p class="err" id="voteErr"></p>
+    </section>
+
+    <section class="panel" id="results">
+      <h2>Results</h2>
+      <p class="muted" id="rsum" style="margin:0"></p>
+      <div id="agreeBox"></div>
+      <div class="legend"><span class="student">Students</span><span class="parent">Parents</span><span class="teacher">Teachers</span></div>
+      <div class="res" id="rows"></div>
+    </section>
+  </div>
+
+  <div id="missing" class="hidden">
+    <h1>No vote with that code</h1>
+    <p class="lede">Check the code and try again, or start a new one.</p>
+    <p><a class="btn brick" href="vote.html">Start a vote</a></p>
+  </div>
+
+  <footer><p>Made by <a href="https://mridulmerges.ca">Mridul Sharma</a>. Votes are anonymous and one per device, so treat results as a conversation starter, not an election.</p></footer>
+</main>
+<script type="module" src="vote.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "brick-mode",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "durable_objects": { "bindings": [{ "name": "POLL", "class_name": "Poll" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Poll"] }],
+  "routes": [{ "pattern": "brick.mridulmerges.ca", "custom_domain": true }],
+  "observability": { "enabled": false }
+}

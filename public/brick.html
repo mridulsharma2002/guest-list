@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Brick Screen</title>
+<meta name="description" content="A calm phone screen with a big clock and only the buttons you allowed.">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Brick">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<style>
+  :root{color-scheme:dark}
+  body{background:#0b0b0c;color:#f4f4f5;min-height:100vh;min-height:100dvh}
+  .brick{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;max-width:520px;margin:0 auto;
+    padding:max(24px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom))}
+  .top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:12px;color:#8c8c92}
+  .top a{color:#8c8c92;text-decoration:none;padding:8px 0 8px 12px}
+  .state{display:inline-flex;align-items:center;gap:8px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#5cc489}
+  .on .dot{background:#e0603f;box-shadow:0 0 0 4px rgb(224 96 63/.18)}
+  .clock{margin:auto 0 0;padding-top:28px}
+  .time{font-size:clamp(76px,26vw,128px);font-weight:300;letter-spacing:-.05em;line-height:.95;font-variant-numeric:tabular-nums}
+  .date{font-size:18px;color:#c8c8cc;margin-top:10px}
+  .until{font-size:15px;color:#8c8c92;margin-top:4px}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:32px 0 12px}
+  .big{display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:112px;padding:16px;border-radius:20px;
+    background:#1a1a1d;border:1px solid #2a2a2d;color:#f4f4f5;text-decoration:none;font:600 18px/1.2 var(--sans);text-align:left;cursor:pointer;touch-action:manipulation}
+  .big:active{transform:scale(.98)}
+  .big .i{font-size:30px;line-height:1}
+  .big small{display:block;font:500 13px/1.3 var(--sans);color:#8c8c92;margin-top:3px}
+  .big.contact{background:#14261b;border-color:#24563a}
+  .sos{position:relative;overflow:hidden;width:100%;min-height:58px;border-radius:999px;border:1px solid #5a2219;background:#1f0f0c;color:#ffd5cd;
+    font:600 15px/1 var(--sans);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+  .sos .fill{position:absolute;inset:0;background:#b23a2a;transform-origin:left;transform:scaleX(0)}
+  .sos span{position:relative}
+  .also{font-size:13px;color:#8c8c92;margin:14px 0 0;line-height:1.5}
+  .empty{color:#8c8c92;font-size:14px;margin:28px 0 0}
+</style>
+</head>
+<body>
+<main class="brick" id="root">
+  <div class="top"><span class="state"><span class="dot"></span><span id="state">…</span></span><a href="./#setup">Edit</a></div>
+  <div class="clock">
+    <div class="time" id="time" aria-live="off">--:--</div>
+    <div class="date" id="date"></div>
+    <div class="until" id="until"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <button class="sos" id="sos" type="button" aria-label="Emergency call 911. Press and hold for two seconds."><span class="fill" id="fill"></span><span id="sosText">Hold for 2 seconds to call 911</span></button>
+  <p class="also" id="also"></p>
+</main>
+<script type="module" src="brick.js"></script>
+</body>
+</html>
