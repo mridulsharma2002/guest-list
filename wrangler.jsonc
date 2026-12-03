@@ -6,5 +6,12 @@
   "durable_objects": { "bindings": [{ "name": "POLL", "class_name": "Poll" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Poll"] }],
   "routes": [{ "pattern": "brick.mridulmerges.ca", "custom_domain": true }],
-  "observability": { "enabled": false }
+  "observability": { "enabled": false },
+  "env": {
+    "dev": {
+      "name": "brick-mode-dev",
+      "durable_objects": { "bindings": [{ "name": "POLL", "class_name": "Poll" }] },
+      "routes": [{ "pattern": "brick-dev.mridulmerges.ca", "custom_domain": true }]
+    }
+  }
 }

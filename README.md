@@ -2,7 +2,7 @@
 
 **Keep the phone. Lose the apps.** A school-hours guest list for your phone, made after the New Brunswick high school phone ban walkouts (November 2026).
 
-Live (planned): https://brick.mridulmerges.ca
+Live (planned): https://brick.mridulmerges.ca · Dev: https://brick-dev.mridulmerges.ca
 
 - **Set up school mode.** Pick your hours and a guest list of apps (calls, texts, maps…). The page writes the exact steps for iPhone (Screen Time Downtime + Always Allowed) or Android (Focus mode, Family Link).
 - **Brick screen.** A calm home-screen page: big clock, school mode status, and only the buttons you allowed. One saved person to call, Texts, Maps, and press-and-hold to call 911. Works for kids and grandparents too.
@@ -38,7 +38,8 @@ Static pages in `public/` (no framework, no build), served by a Cloudflare Worke
 npm install
 npm test          # node --test
 npm run dev       # wrangler dev on http://localhost:8787
-npm run deploy    # wrangler deploy (custom domain brick.mridulmerges.ca)
+npm run deploy:dev  # dev Worker brick-mode-dev at brick-dev.mridulmerges.ca
+npm run deploy      # production at brick.mridulmerges.ca
 ```
 
 Built by [Mridul Sharma](https://mridulmerges.ca). Not affiliated with any school, district or government. Code: MIT.
