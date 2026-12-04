@@ -21,7 +21,7 @@ function gate(root) {
   const list = new Set(mode === 'block' ? ['coolmathgames.com'] : WORK);
   const n = { games: 0, work: 0, blocked: 1, stopped: 0 };
   let sprites = [], running = false, last = 0, t0 = 0, nextAt = 0, lane = 0, raf = 0;
-  const LEN = mode === 'block' ? 20000 : 14000;
+  const LEN = Number(root.dataset.len) || (mode === 'block' ? 20000 : 14000);
 
   const drawList = () => { listEl.innerHTML = [...list].map(d => `<code>${esc(d)}</code>`).join(''); };
   const count = () => root.querySelectorAll('[data-k]').forEach(el => { el.textContent = n[el.dataset.k]; });
@@ -71,10 +71,10 @@ function gate(root) {
       sp.x += speed * dt / 1000;
       if (sp.state === 'fly' && sp.x + sp.w >= wall) {
         const allowed = mode === 'block' ? !list.has(sp.name) : list.has(sp.name);
-        if (allowed) { sp.state = 'pass'; sp.el.classList.add('yes'); flash('yes'); }
+        if (allowed) { sp.state = 'pass'; sp.el.classList.add('yes'); flash('yes'); n[sp.kind === 'work' ? 'work' : 'games']++; count(); }
         else { sp.state = 'stop'; sp.el.classList.add('no'); sp.x = wall - sp.el.offsetWidth - 3; flash('no'); n.stopped++; count(); setTimeout(() => { sp.el.remove(); sp.state = 'gone'; }, 1500); }
       }
-      if (sp.state === 'pass' && sp.x > W) { sp.state = 'gone'; sp.el.remove(); n[sp.kind === 'work' ? 'work' : 'games']++; count(); }
+      if (sp.state === 'pass' && sp.x > W) { sp.state = 'gone'; sp.el.remove(); }
       place(sp);
     }
     sprites = sprites.filter(s => s.state !== 'gone');

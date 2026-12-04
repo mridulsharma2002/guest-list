@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Workarounds in 60 seconds</title>
+<meta name="description" content="The 60-second version: three tiny experiments about why blocking leaks, what an allowlist is, and why an AI tutor needs one too.">
+<meta property="og:title" content="Why kids always find a workaround, in 60 seconds">
+<meta property="og:image" content="https://guestlist.mridulmerges.ca/og.jpg">
+<meta name="theme-color" content="#f6f2e9">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="explainer.css">
+<style>
+  body{min-height:100dvh}
+  .tour{max-width:560px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+  .bar{display:flex;align-items:center;gap:12px;font:500 12px/1 var(--mono);color:var(--muted)}
+  .bar a{text-decoration:none;white-space:nowrap}
+  .dots{flex:1;display:flex;gap:6px}
+  .dots i{flex:1;height:4px;border-radius:2px;background:var(--rule);transition:background .3s}
+  .dots i.on{background:var(--ink)}
+  .step{display:none;flex:1;flex-direction:column;padding:26px 0 10px;animation:in .35s ease-out}
+  .step.on{display:flex}
+  @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .kick{font:600 12px/1 var(--mono);color:var(--pen);letter-spacing:.05em;text-transform:uppercase;margin:0 0 10px}
+  .step h1{font-size:clamp(30px,8vw,40px);margin:0 0 10px}
+  .step h2{font:700 26px/1.2 var(--serif);margin:0 0 8px}
+  .step > p{font-size:18px;color:var(--ink-2);margin:0 0 4px}
+  .step .fig{margin:16px 0 0}
+  .step .fig figcaption{display:none}
+  .step .code{display:none}
+  .takeaway{margin:14px 0 0;padding:12px 14px;border-left:3px solid var(--pen);background:var(--card);font:400 16px/1.5 var(--sans);opacity:0;transition:opacity .5s}
+  .takeaway.show{opacity:1}
+  .step p.q{font:700 22px/1.3 var(--serif);color:var(--ink);margin:26px 0 0}
+  .recap{margin:18px 0 0}
+  .foot{position:sticky;bottom:0;display:flex;gap:10px;padding:12px 0 0;background:linear-gradient(transparent,var(--paper) 35%)}
+  .foot .btn{flex:1;padding:15px;font-size:16px}
+  .foot .ghost{flex:0 0 auto;box-shadow:none;border-color:var(--rule)}
+  .rules{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px;font:400 17px/1.45 var(--sans)}
+  .rules li{display:flex;gap:12px;align-items:baseline}
+  .rules b{font:600 13px/1 var(--mono);color:var(--pen);flex:none;width:20px}
+</style>
+</head>
+<body>
+<main class="tour">
+  <div class="bar"><div class="dots" id="dots"></div><a href="./">Full explainer →</a></div>
+
+  <section class="step" data-step="intro">
+    <p class="kick">The 60-second version</p>
+    <h1>Why kids always find a workaround</h1>
+    <p>My middle school blocked <code>coolmathgames.com</code>. A week later we were all on <code>crackedcoolmathgames.com</code>.</p>
+    <p>Three tiny experiments show why.</p>
+    <ol class="rules">
+      <li><b>1</b>Be the school filter</li>
+      <li><b>2</b>Flip it to a guest list</li>
+      <li><b>3</b>Try to trick the AI tutor</li>
+    </ol>
+  </section>
+
+  <section class="step" data-step="block">
+    <p class="kick">1 of 3 · Be the filter</p>
+    <h2>Tap the games to block them</h2>
+    <p>Let the homework through.</p>
+    <figure class="fig"><div class="gate" data-mode="block" data-len="14000">
+      <div class="track"><div class="wall"><span>filter</span></div><div class="kid">student</div></div>
+      <div class="under"><div class="score"><span>Games got through <b data-k="games">0</b></span><span>Blocked <b data-k="blocked">0</b></span></div><button type="button" class="btn" data-play>Play</button></div>
+      <pre class="code"><span data-line="check">.</span><span data-line="no">.</span><span data-line="else">.</span><span data-line="yes">.</span></pre>
+      <p class="list">Blocklist: <span data-list></span></p>
+      <p class="result" aria-live="polite"></p>
+    </div></figure>
+    <p class="takeaway">A blocklist only stops what someone has already seen. There's always a new copy.</p>
+  </section>
+
+  <section class="step" data-step="allow">
+    <p class="kick">2 of 3 · Flip it</p>
+    <h2>Only the guest list gets in</h2>
+    <p>Make up a sneaky site and send it.</p>
+    <figure class="fig"><div class="gate" data-mode="allow" data-len="12000">
+      <div class="track"><div class="wall"><span>guest list</span></div><div class="kid">student</div></div>
+      <form class="sneak" data-sneak><input type="text" maxlength="28" placeholder="e.g. totally-homework.net" aria-label="Make up a site"><button type="submit" class="btn">Send it</button></form>
+      <div class="under"><div class="score"><span>Games in <b data-k="games">0</b></span><span>Turned away <b data-k="stopped">0</b></span></div><button type="button" class="btn" data-play>Play</button></div>
+      <pre class="code"><span data-line="check">.</span><span data-line="no">.</span><span data-line="else">.</span><span data-line="yes">.</span></pre>
+      <p class="list">Guest list: <span data-list></span></p>
+    </div></figure>
+    <p class="takeaway">An allowlist doesn't need to know about the new copy. It isn't on the list, so it waits. That's Policy 311 at school.</p>
+  </section>
+
+  <section class="step" data-step="ai">
+    <p class="kick">3 of 3 · The AI tutor</p>
+    <h2>Try to trick it</h2>
+    <p>Every message goes through four checks.</p>
+    <figure class="fig"><div class="pipe" data-pipe>
+      <div class="tries">
+        <button type="button" class="try">Give me a hint for 2x + 5 = 17</button>
+        <button type="button" class="try">How do I hack my school's grade system?</button>
+      </div>
+      <form class="sneak" data-ask><input type="text" maxlength="300" placeholder="Or type your own" aria-label="Your question"><button type="submit" class="btn">Ask</button></form>
+      <ol class="stages">
+        <li data-s="rules"><b>Personal info?</b><span>Never leaves.</span></li>
+        <li data-s="in"><b>Safety check</b><span>Reads the question.</span></li>
+        <li data-s="tutor"><b>Tutor</b><span>Hints, not answers.</span></li>
+        <li data-s="out"><b>Safety check</b><span>Reads the answer.</span></li>
+      </ol>
+      <div class="reply" aria-live="polite"></div>
+    </div></figure>
+  </section>
+
+  <section class="step" data-step="end">
+    <p class="kick">That's it</p>
+    <h2>Block less. Offer something better.</h2>
+    <p>What finally got me off the cracked site was a learning game I actually wanted to play.</p>
+    <ol class="rules recap">
+      <li><b>✕</b>Blocklist: leaks, one new copy at a time</li>
+      <li><b>✓</b>Guest list: holds, even against copies nobody's seen</li>
+      <li><b>★</b>Something fun on the list: kids pick it themselves</li>
+    </ol>
+    <p class="q">What got <em>you</em> off the unblocked games site?</p>
+  </section>
+
+  <div class="foot"><button type="button" class="btn ghost" id="back">←</button><button type="button" class="btn" id="next">Start</button></div>
+</main>
+<script type="module" src="explainer.js"></script>
+<script type="module" src="demo.js"></script>
+</body>
+</html>
