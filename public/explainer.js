@@ -183,7 +183,7 @@ function pipe(root) {
     const walk = (async () => { while (waiting) { stages.forEach((s, j) => s.classList.toggle('on', j === k % stages.length)); k++; await sleep(420); } })();
     let res;
     try {
-      const r = await fetch('/api/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ mode: 'hint', messages: [{ role: 'user', content: q }] }) });
+      const r = await fetch('api/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ mode: 'hint', messages: [{ role: 'user', content: q }] }) });
       res = await r.json().catch(() => ({ error: 'Something went wrong. Try again.' }));
       if (!r.ok && !res.error) res.error = 'Something went wrong. Try again.';
     } catch { res = { error: 'No connection. Try again.' }; }
