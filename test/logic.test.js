@@ -63,4 +63,5 @@ test('day labels', async () => {
   assert.equal(fmtDays([0, 1, 2, 3, 4, 5, 6]), 'every day');
   assert.equal(fmtDays([1, 3]), 'Mon, Wed');
   assert.equal(fmtDays([6, 0]), 'Sat, Sun');
+  assert.equal(fmtDays([0, 1, 2, 3, 4]), 'Sun to Thu');
 });

@@ -76,5 +76,8 @@ export function fmtDays(days) {
   const contiguous = order.every((d, i) => i === 0 || d === order[i - 1] + 1);
   const name = i => DAY_NAMES[(i + 1) % 7];
   if (contiguous && order.length >= 3) return `${name(order[0])} to ${name(order.at(-1))}`;
+  // School nights (Sun to Thu) wrap past Sunday, so check Sunday-first order too.
+  const sunFirst = set.every((d, i) => i === 0 || d === set[i - 1] + 1);
+  if (sunFirst && set.length >= 3) return `${DAY_NAMES[set[0]]} to ${DAY_NAMES[set.at(-1)]}`;
   return order.map(name).join(', ');
 }
