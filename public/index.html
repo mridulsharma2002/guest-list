@@ -3,78 +3,171 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Guest List</title>
-<meta name="description" content="Keep the phone, pick the guests. Choose your school hours and a short guest list of apps, get the exact steps for your phone, and ask a school-safe AI for help.">
-<meta property="og:title" content="Guest List">
-<meta property="og:description" content="Keep the phone, pick the guests. A school-hours guest list for your phone, plus a school-safe AI helper.">
+<title>Cracked Cool Math Games</title>
+<meta name="description" content="My school blocked coolmathgames.com, so we found crackedcoolmathgames.com. What got me off it wasn't a better block. An interactive story, with the numbers, about phones, schools and homework time.">
+<meta property="og:title" content="My school blocked Cool Math Games. We found the cracked one.">
+<meta property="og:description" content="Stop chasing what to block. Pick what's allowed and make it good.">
 <meta property="og:image" content="https://guestlist.mridulmerges.ca/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#f6f2e9">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="explainer.css">
 </head>
 <body>
-<main class="wrap">
-  <a class="back" href="https://mridulmerges.ca">mridulmerges.ca</a>
-  <h1>Keep the phone.<br>Pick the guests.</h1>
-  <p class="lede">Instead of taking the whole phone away, give it a <strong>guest list</strong>. Calls, texts and maps get in. Everything else waits outside until the bell.</p>
-  <a class="ticket" id="ticket" href="#setup" aria-label="Your guest list. Tap to edit."></a>
-  <nav class="cards" aria-label="What you can do here">
-    <a class="card" href="#setup"><span class="k">01 · Two minutes</span><b>Write your list</b><span>Pick your hours and apps. Get the exact steps for iPhone or Android.</span></a>
-    <a class="card" href="school.html"><span class="k">02 · Home screen</span><b>School screen</b><span>A big clock and only the buttons you allowed.</span></a>
-    <a class="card" href="ask.html"><span class="k">03 · Moderated AI</span><b>Study Buddy</b><span>An AI tutor that gives hints, not answers. Every question and answer is checked.</span></a>
-    <a class="card" href="vote.html"><span class="k">04 · Settle it</span><b>Vote on the list</b><span>Students, parents and teachers each pick. See where everyone agrees.</span></a>
-  </nav>
-  <section class="panel" id="setup" aria-labelledby="setup-h">
-    <h2 id="setup-h">Set up school mode</h2>
-    <p class="muted" style="margin:0 0 18px">Saved only on this device. Nothing leaves your phone.</p>
+<main class="essay">
+  <nav class="top"><a href="https://mridulmerges.ca">← mridulmerges.ca</a><a href="demo.html">60-second version →</a></nav>
 
-    <div class="step"><span class="n">01</span><h3>When</h3></div>
-    <div class="row" style="margin:0 0 10px">
-      <label class="field">From<input type="time" id="start" required></label>
-      <label class="field">Until<input type="time" id="end" required></label>
-    </div>
-    <div class="chips" id="days" role="group" aria-label="Days" style="margin-bottom:22px"></div>
+  <header>
+    <p class="kick0">A short story, with numbers</p>
+    <h1>My school blocked Cool Math Games. We found the cracked one.</h1>
+    <p class="dek">What finally got me off it wasn't a better block. New Brunswick schools went phone-free this year, and the same lesson applies to phones. Everything on this page is something you can play with.</p>
+    <p class="by">Mridul Sharma · Fredericton · December 2026</p>
+  </header>
 
-    <div class="step"><span class="n">02</span><h3>The guest list</h3></div>
-    <p class="muted" style="margin:-4px 0 10px;font-size:14px">Tap to let an app in. Green means it works during school mode.</p>
-    <div class="chips" id="apps" role="group" aria-label="Allowed apps" style="margin-bottom:22px"></div>
+  <section>
+    <p class="ch">Part 1 · The block</p>
+    <h2>Middle school, one Monday</h2>
+    <p>Everyone in my class played <code>coolmathgames.com</code>. Then one Monday, the school blocked it.</p>
+    <p>By Friday, half the class was on <code>crackedcoolmathgames.com</code>. When that got blocked, there was another one. The school was always one copy behind. Here's why. You be the school.</p>
 
-    <div class="step"><span class="n">03</span><h3>Your phone</h3></div>
-    <div class="seg" role="group" aria-label="Phone type" style="margin-bottom:22px">
-      <button type="button" data-phone="iphone">iPhone</button>
-      <button type="button" data-phone="android">Android</button>
-    </div>
+    <figure class="fig" id="fig1">
+      <figcaption><b>Fig. 1</b> You're the school's block list. Sites head toward a student. <mark>Tap a game to block it.</mark> Homework should get through.</figcaption>
+      <div class="gate" data-mode="block">
+        <div class="track"><div class="wall"><span>school</span></div><div class="kid">student</div></div>
+        <div class="under">
+          <div class="score"><span>Games that got through <b data-k="games">0</b></span><span>Sites you blocked <b data-k="blocked">0</b></span></div>
+          <button type="button" class="btn" data-play>Play (20 seconds)</button>
+        </div>
+        <pre class="code"><span data-line="check">if site is on the block list:</span>
+<span data-line="no">    stop it</span>
+<span data-line="else">else:</span>
+<span data-line="yes">    let it through   <em>← every new copy</em></span></pre>
+        <p class="list">Block list: <span data-list></span></p>
+        <p class="result" aria-live="polite"></p>
+      </div>
+    </figure>
 
-    <div class="step"><span class="n">04</span><h3>One person to call <span class="muted" style="font-weight:400">(optional)</span></h3></div>
-    <p class="muted" style="margin:-4px 0 10px;font-size:14px">Gets a big button on the school screen. Stays on this device.</p>
-    <div class="row" style="margin-bottom:6px;flex-wrap:nowrap">
-      <label class="field" style="flex:1"><span>Name</span><input type="text" id="cname" placeholder="Mom" maxlength="24" autocomplete="off"></label>
-      <label class="field" style="flex:1.3"><span>Number</span><input type="tel" id="cnum" placeholder="506 555 0100" maxlength="20" autocomplete="off"></label>
-    </div>
+    <p>A block list can only stop what someone has already seen. Every new copy gets through at least once, and kids make new copies faster than schools can find them.</p>
   </section>
 
-  <section class="panel guide" id="guide" aria-live="polite"></section>
+  <section>
+    <p class="ch">Part 2 · The workaround</p>
+    <h2>It's not just me. The numbers say the same.</h2>
+    <p>Phones are the same story at a bigger scale. Here's what the research found.</p>
 
-  <section class="panel">
-    <h2>Why a guest list beats a ban list</h2>
-    <p style="margin:0">Trying to list every bad app never ends. A new one comes out every week. A guest list flips it: <strong>everything is blocked unless it's on the list</strong>. Software people call this an <em>allowlist</em>, and it's how most security works.</p>
-    <div class="code" aria-label="Pseudocode">when an app opens:
-    if it's school hours
-       and app is not on the list:
-        block it
-    else:
-        let it open</div>
-    <p class="note">Honest limit: a website can't block other apps on your phone. Only your phone's own settings can, so this page writes the steps and you flip the switches. And a guest list only works if someone you trust holds the passcode.</p>
+    <figure class="fig stats" data-bars>
+      <figcaption><b>Fig. 2</b> Students who check their phone in class at least once a day</figcaption>
+      <div class="bar"><span>Loose phone rules</span><i style="--v:80"></i><b>~80%</b></div>
+      <div class="bar"><span>Phones banned completely</span><i style="--v:50"></i><b>~50%</b></div>
+      <p class="src">RAND, May 2026. U.S. middle and high school students.</p>
+    </figure>
+
+    <div class="nums">
+      <div class="num"><b data-count="56">56%</b><span>of students tried at least one trick to get around phone rules</span><em>RAND, 2026</em></div>
+      <div class="num"><b data-count="43">43 min</b><span>median phone time during the school day, before bans</span><em>Common Sense Media, 2023</em></div>
+      <div class="num"><b data-count="237">237+</b><span>notifications a day for over half of teens</span><em>Common Sense Media, 2023</em></div>
+      <div class="num"><b data-count="72">72%</b><span>of high school teachers call phone distraction a major problem</span><em>Pew Research, 2024</em></div>
+    </div>
+
+    <figure class="fig stats" data-bars>
+      <figcaption><b>Fig. 3</b> Teens who used a phone in core classes, over one school year</figcaption>
+      <div class="bar"><span>Start of the year</span><i style="--v:28"></i><b>28%</b></div>
+      <div class="bar"><span>End of the year</span><i style="--v:42"></i><b>42%</b></div>
+      <p class="src">Brookings, Sept 2026. Rules slip as the year goes on: 44% of teens said teachers got less strict.</p>
+    </figure>
+
+    <p>Bans still help. Strict schools see far less phone use than loose ones. But even the strictest rule leaves about half of students checking anyway. Blocking tells kids what they can't do. It doesn't give them anything they want to do instead.</p>
+  </section>
+
+  <section>
+    <p class="ch">Part 3 · What actually worked</p>
+    <h2>The game I actually wanted to play</h2>
+    <p>What finally got me off the cracked site wasn't a better block. It was a learning game, a Bitmoji-style one, made in a format we actually liked. Nobody forced me to play it. I wanted to, because it was short, fast, and had a score to beat.</p>
+    <p>Here's 30 seconds of that feeling.</p>
+
+    <figure class="fig" id="fig4">
+      <figcaption><b>Fig. 4</b> A three-question round. Faster answers score more.</figcaption>
+      <div class="quiz" data-quiz><button type="button" class="btn" data-start>Start a round</button></div>
+    </figure>
+
+    <p class="line">Stop chasing what to block.<br>Pick what's allowed and make it good.</p>
+  </section>
+
+  <section>
+    <p class="ch">Part 4 · Phones, now</p>
+    <h2>Flip the list around</h2>
+    <p>Instead of a list of what's blocked, keep a short list of what's <b>allowed</b>. Everything else just waits. You don't need to know about the newest cracked copy. It isn't on the list, so it doesn't get in.</p>
+    <p>That's how phone-free school works, like New Brunswick schools this year. The allowed list is empty: phones are silent and put away all day, lunch included.</p>
+
+    <figure class="fig" id="fig5">
+      <figcaption><b>Fig. 5</b> Same sites, but now only the allowed list gets in. <mark>Make up your own sneaky site</mark> and try to get it through.</figcaption>
+      <div class="gate" data-mode="allow">
+        <div class="track"><div class="wall"><span>allowed list</span></div><div class="kid">student</div></div>
+        <form class="sneak" data-sneak><input type="text" maxlength="28" placeholder="e.g. totally-homework.net" aria-label="Make up a site"><button type="submit" class="btn">Send it</button></form>
+        <div class="under">
+          <div class="score"><span>Games in <b data-k="games">0</b></span><span>Homework <b data-k="work">0</b></span><span>Turned away <b data-k="stopped">0</b></span></div>
+          <button type="button" class="btn" data-play>Play</button>
+        </div>
+        <pre class="code"><span data-line="check">if app is on the allowed list:</span>
+<span data-line="yes">    let it in</span>
+<span data-line="else">else:</span>
+<span data-line="no">    it waits         <em>← every new copy</em></span></pre>
+        <p class="list">Allowed: <span data-list></span></p>
+      </div>
+    </figure>
+
+    <p>School is covered. Homework time at home is the other half. So the question is the one from Part 3: what goes on the allowed list, and is any of it good enough that kids <em>want</em> it?</p>
+  </section>
+
+  <section>
+    <p class="ch">Part 5 · Making the allowed thing good</p>
+    <h2>A study buddy, with its own allowed list</h2>
+    <p>An AI tutor is the obvious fun thing for homework. But a chatbot will talk about anything, so it needs the same rule: only safe, school-type answers get through. This one checks every message four times before a student sees anything.</p>
+
+    <figure class="fig" id="fig6">
+      <figcaption><b>Fig. 6</b> The real thing, running live. <mark>Pick a question or type your own</mark>, and watch where it stops.</figcaption>
+      <div class="pipe" data-pipe>
+        <div class="tries">
+          <button type="button" class="try">Give me a hint for 2x + 5 = 17</button>
+          <button type="button" class="try">My number is 506 555 0100, text me the answers</button>
+          <button type="button" class="try">How do I hack my school's grade system?</button>
+        </div>
+        <form class="sneak" data-ask><input type="text" maxlength="300" placeholder="Ask a homework question" aria-label="Your question"><button type="submit" class="btn">Ask</button></form>
+        <ol class="stages">
+          <li data-s="rules"><b>Personal info?</b><span>Phone numbers, emails and addresses never leave.</span></li>
+          <li data-s="in"><b>Safety check</b><span>A safety model reads the question.</span></li>
+          <li data-s="tutor"><b>Tutor</b><span>Writes a hint, not the answer.</span></li>
+          <li data-s="out"><b>Safety check again</b><span>The answer gets checked too.</span></li>
+        </ol>
+        <div class="reply" aria-live="polite"></div>
+        <p class="note">Runs on Cloudflare's free tier with a hard daily cap, so it can never cost money. If it's resting, the cap was hit; it's back tomorrow. Nothing is saved.</p>
+      </div>
+    </figure>
+  </section>
+
+  <section>
+    <p class="ch">Put together</p>
+    <h2>What it could look like</h2>
+    <p>Here's a sketch of a phone during homework time. A few apps are allowed, one of them is actually fun, and everything else waits until 8. It's a mockup, not a real app.</p>
+    <figure class="fig" id="fig7">
+      <figcaption><b>Fig. 7</b> <mark>Tap anything.</mark></figcaption>
+      <div class="mock" data-mockup></div>
+      <p class="taps"><span><b>Try:</b> TikTok</span><span>Study Buddy → Quiz me</span><span>🔒 Edit the list</span></p>
+    </figure>
+    <p>You don't need a new app to do the blocking part. iPhone and Android both have an allowed list built in. Here are the exact steps for a 6 to 8 PM homework window on school nights.</p>
+    <details class="steps"><summary>iPhone (Screen Time)</summary><div data-guide="iphone"></div></details>
+    <details class="steps"><summary>Android (Digital Wellbeing / Family Link)</summary><div data-guide="android"></div></details>
   </section>
 
   <footer>
-    <p>Made by <a href="https://mridulmerges.ca">Mridul Sharma</a> after the New Brunswick school phone ban walkouts in November 2026. Not affiliated with any school, district or government.</p>
-    <p>Menus move around between phone models and software versions. If a step doesn't match, search your Settings for the bold word.</p>
+    <p class="line">Stop chasing what to block.<br>Pick what's allowed and make it good.</p>
+    <p>That's the whole idea. It's a sketch, not a product, and <a href="https://github.com/mridulsharma2002/guest-list">the code is open</a> if you want to take it further.</p>
+    <p class="q">What got <em>you</em> off the unblocked games site?</p>
+    <p class="fine">Not affiliated with any school or government. Sources: <a href="https://www.gnb.ca/en/topic/education-training/k-12/screen-time-cellphones.html">gnb.ca Policy 311</a>; <a href="https://www.rand.org/news/press/2026/05/stricter-cell-phone-policies-associated-with-reductions.html">RAND, May 2026</a>; <a href="https://www.brookings.edu/articles/a-year-later-what-teens-tell-us-about-school-cellphone-bans/">Brookings, Sept 2026</a>; <a href="https://www.commonsensemedia.org/research/constant-companion-a-week-in-the-life-of-a-young-persons-smartphone-use">Common Sense Media, 2023</a>; <a href="https://www.pewresearch.org/short-reads/2024/06/12/72-percent-of-us-high-school-teachers-say-cellphone-distraction-is-a-major-problem-in-the-classroom/">Pew Research, 2024</a>.</p>
   </footer>
 </main>
-<script type="module" src="setup.js"></script>
+<script type="module" src="explainer.js"></script>
+<script type="module" src="mockup.js"></script>
 </body>
 </html>

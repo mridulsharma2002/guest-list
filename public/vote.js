@@ -110,7 +110,7 @@ async function openPoll() {
 
   $('#shareBtn').addEventListener('click', async () => {
     const url = `${location.origin}/vote.html?c=${r.code}`;
-    const data = { title: r.title, text: 'Which apps should work during school hours? Add your vote:', url };
+    const data = { title: r.title, text: 'Which apps should work during homework time? Add your vote:', url };
     try {
       if (navigator.share) await navigator.share(data);
       else { await navigator.clipboard.writeText(url); $('#copied').textContent = 'Link copied'; }

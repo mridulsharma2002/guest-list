@@ -1,61 +1,85 @@
-# Guest List
+# My school blocked Cool Math Games. We found the cracked one.
 
-**Keep the phone. Pick the guests.** A school-hours guest list for your phone, made after the New Brunswick high school phone ban walkouts (November 2026).
+An interactive story, with numbers, about blocking, workarounds and homework time. Written after New Brunswick made the school day phone-free (Policy 311: Kindergarten to Grade 8 since September 2026, Grades 9 to 12 from February 1, 2027).
+
+**Stop chasing what to block. Pick what's allowed and make it good.**
+
+It's a sketch of an idea, not a product. Two ways in: the full story (`index.html`) and a 60-second version (`demo.html`). There's also a clickable phone mockup of what homework time could look like (`mockup.js`).
+
+Numbers on the page: RAND (May 2026): 56% of students tried a trick to get around phone rules, and about half still check phones in class even where they're banned (about 8 in 10 under loose rules). Brookings (Sept 2026): phone use in core classes rose from 28% to 42% over a school year. Common Sense Media (2023): median 43 minutes of phone use during the school day. Pew (2024): 72% of US high school teachers call phone distraction a major problem.
 
 Live (planned): https://guestlist.mridulmerges.ca · Dev: https://guestlist-dev.mridulmerges.ca
 
-- **Set up school mode.** Pick your hours and a guest list of apps (calls, texts, maps…). The page writes the exact steps for iPhone (Screen Time Downtime + Always Allowed) or Android (Focus mode, Family Link).
-- **School screen.** A calm home-screen page: big clock, school mode status, and only the buttons you allowed. One saved person to call, Texts, Maps, and press-and-hold to call 911. Works for kids and grandparents too.
-- **Study Buddy, a moderated AI.** A tutor that gives hints, not answers. Every message passes four checks: personal info is stopped on the server before any model sees it, a safety model (Llama Guard 3) checks the question, the tutor answers, and the safety model checks the answer too. Self-harm gets support info (988, Kids Help Phone) instead of a refusal. Nothing is stored.
-- **Vote on the list.** Start a vote, share the link, and students, parents and teachers each pick their apps. The page shows where every group already agrees.
+![The top of the page](docs/top.jpg)
 
-## The idea in pseudocode
+## The figures
 
-```
-when an app opens:
-    if it's school hours and app is not on the list:
-        block it
-    else:
-        let it open
-```
+**1. Be the filter.** Sites fly toward a student and you tap the games to block them. New copies keep showing up (`crackedcoolmathgames.com`, `coolmath-unblocked.io`…), and each one gets through until you've seen it. A blocklist can only stop what someone has already seen.
 
-That's an allowlist: deny by default, allow what's needed.
+![Fig. 1, blocklist](docs/blocklist.jpg)
 
-Study Buddy uses the same idea for AI:
+**2. Flip it.** Same sites, but the filter now has a guest list. Make up any site you like; if it isn't on the list, it waits. That's an allowlist: deny by default, allow what's needed.
+
+![Fig. 2, allowlist](docs/allowlist.jpg)
 
 ```
-ask(question):
-    if has_personal_info(question): stop
-    if not safety_check(question): stop
-    answer = tutor(question)            # hints first
-    if not safety_check(question, answer): stop
-    return answer
+blocklist                      allowlist
+if site in blocklist:          if app in guest_list:
+    block it                       let it in
+else:                          else:
+    let it through  ← leaks        it waits
 ```
 
-The moderation policy is a list too: violence, crime, weapons, hate, sexual content and self-harm are blocked; health, law, elections and copyright questions are flagged but allowed (`ALLOWED_CATEGORIES` in `src/ask.js`).
+**3. Make the allowed thing the fun thing.** Policy 311 is the strictest allowlist there is, and kids still look for workarounds. What got me off the unblocked games site wasn't a better filter. It was a learning game I actually wanted to play. Fig. 3 is a 30-second taste: three quick questions, points for speed, a best score to beat.
 
-## Honest limits
+![Fig. 3, quiz](docs/quiz.jpg)
 
-- A web page can't block other apps. Only the phone's own settings can, so the site writes the steps and you flip the switches.
-- No AI filter is perfect. Study Buddy is a helper, not a replacement for a teacher.
-- Votes are anonymous and one per browser, not one per person. Treat results as a conversation starter.
+**4. If it's an AI, it needs a guest list too.** A live AI tutor where every message goes through four checks. Try a homework question, a phone number, or something sketchy, and watch where it stops.
+
+![Fig. 4, AI checks](docs/ai-checks.jpg)
+
+```mermaid
+flowchart LR
+    Q[Question] --> R{Personal info?}
+    R -- yes --> X[Stopped]
+    R -- no --> G1{Llama Guard 3<br/>checks question}
+    G1 -- unsafe --> X
+    G1 -- ok --> T[Llama 3.3 tutor<br/>hints, not answers]
+    T --> G2{Llama Guard 3<br/>checks answer}
+    G2 -- unsafe --> X
+    G2 -- ok --> A[Student sees it]
+```
+
+Violence, crime, weapons, hate, sexual content and self-harm are blocked. A self-harm question gets support info (988, Kids Help Phone) instead of a plain refusal. Rules live in `ALLOWED_CATEGORIES` in `src/ask.js`.
+
+The page ends with the exact iPhone Screen Time and Android steps for a homework-time allowlist, because both phones already have one built in.
+
+## Free by design
+
+Workers AI gives each account 10,000 free neurons a day. A Durable Object (`Budget`) reserves each question's worst-case cost (220 neurons) before any model runs, then settles with the real cost. Daily caps are 7,000 (prod) + 1,500 (dev), under the free allowance, so the AI pauses for the day before it could ever cost money. See `test/budget.test.js`.
 
 ## Privacy
 
-- Your school-mode settings and your saved contact stay in your browser (localStorage). They're never sent anywhere.
-- A vote is a random id your browser made, a role (student, parent, teacher) and a list of apps. No names, emails or IPs are stored. No analytics, no cookies.
-- Study Buddy chats live only in the open page. The Worker passes them to Workers AI and keeps nothing; a per-IP rate limit (8 a minute) is counted in memory, not stored.
+No accounts, no analytics, no cookies. Questions sent to the AI aren't stored. Scores stay in your browser.
 
-## How it works
+## Code
 
-Static pages in `public/` (no framework, no build), served by a Cloudflare Worker (`src/worker.js`). Each vote is one Durable Object with SQLite storage, so every poll is isolated and consistent. `src/poll.js` holds the pure logic (validation and tally) and is unit tested. `src/ask.js` is the AI pipeline (Workers AI: `@cf/meta/llama-guard-3-8b` + `@cf/meta/llama-3.3-70b-instruct-fp8-fast`); without an AI binding (local dev) it falls back to a canned demo so the UI and checks still run.
+Plain HTML, CSS and JS in `public/` (no framework, no build), served by a Cloudflare Worker (`src/worker.js`).
+
+| File | What it is |
+|---|---|
+| `public/index.html`, `explainer.css`, `explainer.js` | The explainer and its four figures |
+| `src/ask.js` | The AI pipeline (falls back to a canned demo locally) |
+| `src/budget.js` | The daily cost cap |
+| `public/ask.html` | The full Study Buddy chat |
+
+Extras from earlier versions are still in `public/` (a focus screen and a class vote), but the explainer doesn't depend on them.
 
 ```
 npm install
-npm test          # node --test
-npm run dev       # wrangler dev on http://localhost:8787
-npm run deploy:dev  # dev Worker guest-list-dev at guestlist-dev.mridulmerges.ca
-npm run deploy      # production at guestlist.mridulmerges.ca
+npm test            # node --test
+npm run dev         # http://localhost:8787
+npm run deploy:dev  # guestlist-dev.mridulmerges.ca
 ```
 
-Built by [Mridul Sharma](https://mridulmerges.ca). Not affiliated with any school, district or government. Code: MIT.
+Built by [Mridul Sharma](https://mridulmerges.ca) in Fredericton. Not affiliated with any school or government. Sources: gnb.ca Policy 311 and the Aug 28, 2026 release; Brookings (Sept 2026); RAND (May 2026). Code: MIT.

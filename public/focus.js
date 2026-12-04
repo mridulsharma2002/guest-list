@@ -25,7 +25,7 @@ function renderButtons() {
     tiles.push(`<a class="big${id === 'ai' ? ' ai' : ''}" href="${LINKS[id].href}"><span class="i" aria-hidden="true">${a.icon}</span><span>${esc(LINKS[id].name || a.name)}<small>${LINKS[id].sub}</small></span></a>`);
   }
   $('#grid').innerHTML = tiles.join('');
-  if (!tiles.length) $('#grid').outerHTML = `<p class="empty">No buttons yet. <a href="./#setup">Add Texts, Maps or a person to call</a>.</p>`;
+  if (!tiles.length) $('#grid').outerHTML = `<p class="empty">No buttons yet. <a href="start.html">Make your list</a>.</p>`;
   const rest = APPS.filter(a => s.apps.includes(a.id) && !LINKS[a.id] && a.id !== 'phone').map(a => a.name);
   $('#also').textContent = rest.length ? `Also on your guest list: ${rest.join(', ')}.` : '';
 }
@@ -43,11 +43,11 @@ function tick() {
   $('#root').classList.toggle('on', on);
   $('#time').textContent = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).replace(/\s?[AP]M$/i, '');
   $('#date').textContent = now.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
-  $('#state').textContent = on ? 'School mode' : 'Free time';
+  $('#state').textContent = on ? 'Focus mode' : 'Free time';
   const next = nextChange(s, now);
-  $('#until').textContent = !next ? 'School mode has no hours set.'
+  $('#until').textContent = !next ? 'Focus mode has no hours set.'
     : on ? `Until ${fmtTime(next)}`
-    : `School mode starts ${dayLabel(next, now)}at ${fmtTime(next)}`;
+    : `Focus mode starts ${dayLabel(next, now)}at ${fmtTime(next)}`;
 }
 
 // Press and hold to call 911, so a pocket tap can't do it.

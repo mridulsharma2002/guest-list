@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Make your list · Guest List</title>
+<meta name="description" content="Four quick questions, then the exact steps to set up a homework-time guest list on your phone.">
+<meta property="og:title" content="Make your guest list in a minute">
+<meta property="og:image" content="https://guestlist.mridulmerges.ca/og.jpg">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<style>
+  body{min-height:100dvh}
+  .wiz{max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom))}
+  .wtop{display:flex;align-items:center;gap:12px;height:40px}
+  .wtop button,.wtop a{font:500 14px/1 var(--sans);color:var(--muted);background:none;border:0;padding:8px 0;cursor:pointer;text-decoration:none;min-width:48px}
+  .prog{flex:1;height:6px;background:var(--sunk);border-radius:6px;overflow:hidden}
+  .prog i{display:block;height:100%;background:var(--accent);border-radius:6px;transition:width .35s ease}
+  .wbody{flex:1;padding:28px 0 16px;animation:slide .3s ease-out}
+  @keyframes slide{from{transform:translateX(16px);opacity:0}to{transform:none;opacity:1}}
+  .kicker{font:600 12px/1 var(--mono);letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
+  .wbody h1{font-size:30px;margin:10px 0 8px}
+  .wbody .lede{font-size:17px;margin:0 0 24px}
+  .big-opts{display:grid;gap:10px}
+  .big-opts button{display:flex;gap:14px;align-items:center;text-align:left;font:600 17px/1.3 var(--sans);color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:16px;cursor:pointer}
+  .big-opts button:hover{border-color:var(--line-2)}
+  .big-opts button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-bg)}
+  .big-opts i{font-style:normal;font-size:28px;width:36px;text-align:center}
+  .big-opts span{display:block;font:400 14px/1.35 var(--sans);color:var(--muted)}
+  .wfoot{position:sticky;bottom:0;padding:12px 0 0;background:linear-gradient(transparent,var(--bg) 30%)}
+  .wfoot .btn{width:100%;justify-content:center;padding:16px}
+  .custom{margin-top:16px}
+  .chips.big .chip{font-size:15px;padding:11px 14px}
+  .ticket.small{margin:0 0 20px;pointer-events:none}
+  .ticket.small .th{flex-direction:column;align-items:flex-start;gap:6px}
+  .ticket.small .th span{text-align:left}
+  .ticket.small::before,.ticket.small::after{top:60px}
+  .done-actions{display:grid;gap:8px;margin-top:18px}
+  .done-actions .btn{justify-content:center}
+  .guide-box{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-top:8px}
+  .guide-box ol{margin:8px 0 0;padding-left:20px}
+  .guide-box li{margin:0 0 10px}
+</style>
+</head>
+<body>
+<main class="wiz">
+  <div class="wtop"><button type="button" id="back">← Back</button><div class="prog"><i id="prog"></i></div><a href="./">Close</a></div>
+  <div class="wbody" id="body"></div>
+  <div class="wfoot" id="foot"></div>
+</main>
+<script type="module" src="start.js"></script>
+</body>
+</html>
