@@ -7,9 +7,12 @@ Trimmed to at most 14 s, audio removed, h264 at 1080p.
 
 | File | What's in it | Source |
 | --- | --- | --- |
-| bg1.mp4 | Teen in a striped sweater writing in a notebook at a desk with books and a warm table lamp (6 s) | [Concentrated boy studying at home](https://mixkit.co/free-stock-video/concentrated-boy-studying-at-home-4761/) |
-| bg2.mp4 | Young man in a black t-shirt writing at a desk in front of an orange brick wall (14 s) | [Student in a classroom writing in her notebook](https://mixkit.co/free-stock-video/student-in-a-classroom-writing-in-her-notebook-28326/) |
+| hands1.mp4 | Hands only: pen and ruler over a squared notebook with a math diagram, on a wooden desk (8 s) | [A student making notes and mathematical charts on the notebook](https://mixkit.co/free-stock-video/a-student-making-notes-and-mathematical-charts-on-the-notebook-50109/) |
+| hands2.mp4 | Hands only: highlighters and a sticky note, then flipping open notebooks on a wooden desk (first 6 s) | [Student hand takes a sticky note to paste it on the notebook](https://mixkit.co/free-stock-video/student-hand-takes-a-stiky-note-to-paste-it-on-50112/) |
+| hands3.mp4 | Hands only, from above: drawing a chart in a squared notebook, calculator nearby (first 3 s) | [A young student is drawing a mathematical chart in the squared notebook](https://mixkit.co/free-stock-video/a-young-student-is-drawing-a-mathematical-chart-in-the-50116/) |
 | bg4.mp4 | Sun flaring through pine branches against a blue sky (11 s) | [Rays of the sun passing through the branches of a tree](https://mixkit.co/free-stock-video/rays-of-the-sun-passing-through-the-branches-of-a-51106/) |
-| bg-stuck.mp4 | Student sitting against a brick wall flipping through notes, looking stuck (14 s, from 0:04) | [Frustrated student at his school studying his notes](https://mixkit.co/free-stock-video/frustrated-student-at-his-school-studying-his-notes-28321/) |
+
+Faceless by choice: no person's face appears in any clip. hands2 and hands3 are trimmed to stop before a face comes into frame.
+Earlier clips with faces (bg1, bg2, bg-stuck) were removed.
 
 There is no bg3. Every growing-plant clip found on Mixkit is under its Restricted License, so none were used.
