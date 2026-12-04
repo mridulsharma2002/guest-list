@@ -95,8 +95,8 @@ function gate(root) {
     if (result && mode === 'block') {
       const missed = MIRRORS.filter(m => !list.has(m)).length;
       result.textContent = n.games
-        ? `${n.games} games got through, and you blocked ${list.size} sites. There were still ${missed} copies you never saw. You can only block what you've already seen.`
-        : `Nothing got through. Impressive! But in real life the filter isn't watching. Someone has to see each new copy first.`;
+        ? `${n.games} games got through, and you blocked ${list.size} sites. There were still ${missed} copies you never saw. A block list only stops what you've already seen.`
+        : `Nothing got through. Impressive! But in real life, nobody is watching every site all day. Someone has to see each new copy first.`;
     }
   }
   play.addEventListener('click', () => {
@@ -204,6 +204,7 @@ function pipe(root) {
         if (st.ok && st.flagged?.length) span.textContent = `Allowed, flagged as ${st.flagged.map(c => CATS[c] || c).join(', ')}.`;
       }
       reply.innerHTML = `<p class="${res.ok ? '' : 'stop'}">${esc(res.reply || '')}</p>`;
+      reply.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'nearest' });
     }
     busy = false; form.querySelector('button').disabled = false;
   }
@@ -218,6 +219,19 @@ function guides() {
   });
 }
 
+// Bars grow and numbers count up the first time they scroll into view.
+const seen = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  seen.unobserve(e.target);
+  e.target.classList.add('seen');
+  e.target.querySelectorAll('[data-count]').forEach(el => {
+    const to = Number(el.dataset.count), [, pre, suffix] = el.textContent.match(/^([^\d]*)[\d.]+(.*)$/) || ['', '', ''], t0 = performance.now();
+    if (still) return;
+    const tick = now => { const k = Math.min(1, (now - t0) / 1000); el.textContent = pre + Math.round(to * (1 - (1 - k) ** 3)) + suffix; if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  });
+}), { threshold: 0.4 });
+document.querySelectorAll('[data-bars], .nums').forEach(el => seen.observe(el));
 document.querySelectorAll('.gate').forEach(gate);
 document.querySelectorAll('[data-quiz]').forEach(quiz);
 document.querySelectorAll('[data-pipe]').forEach(pipe);

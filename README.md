@@ -1,14 +1,18 @@
-# Why kids always find a workaround
+# My school blocked Cool Math Games. We found the cracked one.
 
-An interactive explainer about blocking, allowlists and homework time, written after New Brunswick made the school day phone-free (Policy 311: Kindergarten to Grade 8 since September 2026, Grades 9 to 12 from February 1, 2027).
+An interactive story, with numbers, about blocking, workarounds and homework time. Written after New Brunswick made the school day phone-free (Policy 311: Kindergarten to Grade 8 since September 2026, Grades 9 to 12 from February 1, 2027).
 
-It's a sketch of an idea, not a product. The code is here so anyone can take it further.
+**Stop chasing what to block. Pick what's allowed and make it good.**
+
+It's a sketch of an idea, not a product. Two ways in: the full story (`index.html`) and a 60-second version (`demo.html`). There's also a clickable phone mockup of what homework time could look like (`mockup.js`).
+
+Numbers on the page: RAND (May 2026): 56% of students tried a trick to get around phone rules, and about half still check phones in class even where they're banned (about 8 in 10 under loose rules). Brookings (Sept 2026): phone use in core classes rose from 28% to 42% over a school year. Common Sense Media (2023): median 43 minutes of phone use during the school day. Pew (2024): 72% of US high school teachers call phone distraction a major problem.
 
 Live (planned): https://guestlist.mridulmerges.ca · Dev: https://guestlist-dev.mridulmerges.ca
 
 ![The top of the page](docs/top.jpg)
 
-## The idea in four figures
+## The figures
 
 **1. Be the filter.** Sites fly toward a student and you tap the games to block them. New copies keep showing up (`crackedcoolmathgames.com`, `coolmath-unblocked.io`…), and each one gets through until you've seen it. A blocklist can only stop what someone has already seen.
 

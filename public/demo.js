@@ -3,7 +3,7 @@ const steps = [...document.querySelectorAll('.step')];
 const dots = document.getElementById('dots');
 const next = document.getElementById('next');
 const back = document.getElementById('back');
-const LABELS = { intro: 'Start', block: 'Next', allow: 'Next', ai: 'Finish', end: 'Read the full explainer' };
+const LABELS = { intro: 'Start', block: 'Next', numbers: 'Next', allow: 'Next', ai: 'Next', app: 'Finish', end: 'Read the full story' };
 let i = 0, timer = 0;
 
 dots.innerHTML = steps.map(() => '<i></i>').join('');

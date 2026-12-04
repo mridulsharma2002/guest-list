@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Workarounds in 60 seconds</title>
-<meta name="description" content="The 60-second version: three tiny experiments about why blocking leaks, what an allowlist is, and why an AI tutor needs one too.">
-<meta property="og:title" content="Why kids always find a workaround, in 60 seconds">
+<title>Cracked Cool Math Games, in 60 seconds</title>
+<meta name="description" content="My school blocked Cool Math Games. We found the cracked one. The 60-second version, with numbers you can play with.">
+<meta property="og:title" content="My school blocked Cool Math Games. We found the cracked one.">
 <meta property="og:image" content="https://guestlist.mridulmerges.ca/og.jpg">
 <meta name="theme-color" content="#f6f2e9">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -33,6 +33,11 @@
   .takeaway.show{opacity:1}
   .step p.q{font:700 22px/1.3 var(--serif);color:var(--ink);margin:26px 0 0}
   .recap{margin:18px 0 0}
+  .step .mock .phone{transform:scale(.8);transform-origin:top center;margin-bottom:-120px}
+  .step[data-step="app"] .fig{padding:12px 8px;border:0;background:none}
+  .step .nums{margin:16px 0;grid-template-columns:1fr 1fr}
+  .step .num b{font-size:30px}
+  .step .line{font-size:26px;margin-top:10px}
   .foot{position:sticky;bottom:0;display:flex;gap:10px;padding:12px 0 0;background:linear-gradient(transparent,var(--paper) 35%)}
   .foot .btn{flex:1;padding:15px;font-size:16px}
   .foot .ghost{flex:0 0 auto;box-shadow:none;border-color:var(--rule)}
@@ -43,52 +48,60 @@
 </head>
 <body>
 <main class="tour">
-  <div class="bar"><div class="dots" id="dots"></div><a href="./">Full explainer →</a></div>
+  <div class="bar"><div class="dots" id="dots"></div><a href="./">Full story →</a></div>
 
   <section class="step" data-step="intro">
     <p class="kick">The 60-second version</p>
-    <h1>Why kids always find a workaround</h1>
-    <p>My middle school blocked <code>coolmathgames.com</code>. A week later we were all on <code>crackedcoolmathgames.com</code>.</p>
-    <p>Three tiny experiments show why.</p>
-    <ol class="rules">
-      <li><b>1</b>Be the school filter</li>
-      <li><b>2</b>Flip it to a guest list</li>
-      <li><b>3</b>Try to trick the AI tutor</li>
-    </ol>
+    <h1>My school blocked Cool Math Games.</h1>
+    <p>So we found <code>crackedcoolmathgames.com</code>. When that got blocked, there was another one.</p>
+    <p>What finally got me off it wasn't a better block. It was a learning game I actually wanted to play.</p>
+    <p class="q">Here's why that matters now that New Brunswick schools are phone-free.</p>
   </section>
 
   <section class="step" data-step="block">
-    <p class="kick">1 of 3 · Be the filter</p>
+    <p class="kick">1 · Be the school</p>
     <h2>Tap the games to block them</h2>
     <p>Let the homework through.</p>
     <figure class="fig"><div class="gate" data-mode="block" data-len="14000">
-      <div class="track"><div class="wall"><span>filter</span></div><div class="kid">student</div></div>
+      <div class="track"><div class="wall"><span>school</span></div><div class="kid">student</div></div>
       <div class="under"><div class="score"><span>Games got through <b data-k="games">0</b></span><span>Blocked <b data-k="blocked">0</b></span></div><button type="button" class="btn" data-play>Play</button></div>
       <pre class="code"><span data-line="check">.</span><span data-line="no">.</span><span data-line="else">.</span><span data-line="yes">.</span></pre>
-      <p class="list">Blocklist: <span data-list></span></p>
+      <p class="list">Block list: <span data-list></span></p>
       <p class="result" aria-live="polite"></p>
     </div></figure>
-    <p class="takeaway">A blocklist only stops what someone has already seen. There's always a new copy.</p>
+    <p class="takeaway">A block list only stops what someone has already seen. There's always a new copy.</p>
+  </section>
+
+  <section class="step" data-step="numbers">
+    <p class="kick">2 · It's not just me</p>
+    <h2>Kids always find a way around</h2>
+    <div class="nums">
+      <div class="num"><b data-count="56">56%</b><span>of students tried a trick to get around phone rules</span><em>RAND, 2026</em></div>
+      <div class="num"><b data-count="50">~50%</b><span>still check their phone in class, even where phones are banned</span><em>RAND, 2026</em></div>
+      <div class="num"><b data-count="43">43 min</b><span>median phone time during the school day, before bans</span><em>Common Sense Media, 2023</em></div>
+      <div class="num"><b data-count="72">72%</b><span>of high school teachers call phones a major distraction</span><em>Pew Research, 2024</em></div>
+    </div>
+    <p>Bans help. Strict schools see far less use than loose ones (about 8 in 10 check daily there). But blocking never gives kids something they want to do instead.</p>
   </section>
 
   <section class="step" data-step="allow">
-    <p class="kick">2 of 3 · Flip it</p>
-    <h2>Only the guest list gets in</h2>
+    <p class="kick">3 · Flip the list</p>
+    <h2>Only what's allowed gets in</h2>
     <p>Make up a sneaky site and send it.</p>
     <figure class="fig"><div class="gate" data-mode="allow" data-len="12000">
-      <div class="track"><div class="wall"><span>guest list</span></div><div class="kid">student</div></div>
+      <div class="track"><div class="wall"><span>allowed list</span></div><div class="kid">student</div></div>
       <form class="sneak" data-sneak><input type="text" maxlength="28" placeholder="e.g. totally-homework.net" aria-label="Make up a site"><button type="submit" class="btn">Send it</button></form>
       <div class="under"><div class="score"><span>Games in <b data-k="games">0</b></span><span>Turned away <b data-k="stopped">0</b></span></div><button type="button" class="btn" data-play>Play</button></div>
       <pre class="code"><span data-line="check">.</span><span data-line="no">.</span><span data-line="else">.</span><span data-line="yes">.</span></pre>
-      <p class="list">Guest list: <span data-list></span></p>
+      <p class="list">Allowed: <span data-list></span></p>
     </div></figure>
-    <p class="takeaway">An allowlist doesn't need to know about the new copy. It isn't on the list, so it waits. That's Policy 311 at school.</p>
+    <p class="takeaway">You don't need to know about the new copy. It isn't on the list, so it waits. That's Policy 311 at school.</p>
   </section>
 
   <section class="step" data-step="ai">
-    <p class="kick">3 of 3 · The AI tutor</p>
-    <h2>Try to trick it</h2>
-    <p>Every message goes through four checks.</p>
+    <p class="kick">4 · Make the allowed thing good</p>
+    <h2>A study buddy kids want to use</h2>
+    <p>It's fun, but it only lets safe, school-type answers through. Try to trick it.</p>
     <figure class="fig"><div class="pipe" data-pipe>
       <div class="tries">
         <button type="button" class="try">Give me a hint for 2x + 5 = 17</button>
@@ -105,21 +118,24 @@
     </div></figure>
   </section>
 
+  <section class="step" data-step="app">
+    <p class="kick">5 · Put together</p>
+    <h2>What homework time could look like</h2>
+    <p>A sketch, not a real app. Tap anything.</p>
+    <figure class="fig"><div class="mock" data-mockup></div></figure>
+  </section>
+
   <section class="step" data-step="end">
     <p class="kick">That's it</p>
-    <h2>Block less. Offer something better.</h2>
-    <p>What finally got me off the cracked site was a learning game I actually wanted to play.</p>
-    <ol class="rules recap">
-      <li><b>✕</b>Blocklist: leaks, one new copy at a time</li>
-      <li><b>✓</b>Guest list: holds, even against copies nobody's seen</li>
-      <li><b>★</b>Something fun on the list: kids pick it themselves</li>
-    </ol>
+    <p class="line">Stop chasing what to block.<br>Pick what's allowed and make it good.</p>
+    <p>That's what got me off the cracked site, and I think it's what works for phones too.</p>
     <p class="q">What got <em>you</em> off the unblocked games site?</p>
   </section>
 
   <div class="foot"><button type="button" class="btn ghost" id="back">←</button><button type="button" class="btn" id="next">Start</button></div>
 </main>
 <script type="module" src="explainer.js"></script>
+<script type="module" src="mockup.js"></script>
 <script type="module" src="demo.js"></script>
 </body>
 </html>
