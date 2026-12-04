@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Brick Screen</title>
+<title>School Screen</title>
 <meta name="description" content="A calm phone screen with a big clock and only the buttons you allowed.">
 <meta name="theme-color" content="#0b0b0c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Brick">
+<meta name="apple-mobile-web-app-title" content="Guest List">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -17,13 +17,14 @@
 <style>
   :root{color-scheme:dark}
   body{background:#0b0b0c;color:#f4f4f5;min-height:100vh;min-height:100dvh}
-  .brick{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;max-width:520px;margin:0 auto;
+  .screen{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;max-width:520px;margin:0 auto;
     padding:max(24px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom))}
   .top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:12px;color:#8c8c92}
   .top a{color:#8c8c92;text-decoration:none;padding:8px 0 8px 12px}
   .state{display:inline-flex;align-items:center;gap:8px}
   .dot{width:8px;height:8px;border-radius:50%;background:#5cc489}
-  .on .dot{background:#e0603f;box-shadow:0 0 0 4px rgb(224 96 63/.18)}
+  .big.ai{background:#1d1b33;border-color:#37326b}
+  .on .dot{background:#8b83ff;box-shadow:0 0 0 4px rgb(139 131 255/.2)}
   .clock{margin:auto 0 0;padding-top:28px}
   .time{font-size:clamp(76px,26vw,128px);font-weight:300;letter-spacing:-.05em;line-height:.95;font-variant-numeric:tabular-nums}
   .date{font-size:18px;color:#c8c8cc;margin-top:10px}
@@ -44,7 +45,7 @@
 </style>
 </head>
 <body>
-<main class="brick" id="root">
+<main class="screen" id="root">
   <div class="top"><span class="state"><span class="dot"></span><span id="state">…</span></span><a href="./#setup">Edit</a></div>
   <div class="clock">
     <div class="time" id="time" aria-live="off">--:--</div>
@@ -55,6 +56,6 @@
   <button class="sos" id="sos" type="button" aria-label="Emergency call 911. Press and hold for two seconds."><span class="fill" id="fill"></span><span id="sosText">Hold for 2 seconds to call 911</span></button>
   <p class="also" id="also"></p>
 </main>
-<script type="module" src="brick.js"></script>
+<script type="module" src="school.js"></script>
 </body>
 </html>

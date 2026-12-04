@@ -7,9 +7,9 @@
 <meta name="description" content="Students, parents and teachers each pick which apps should work during school hours. See where everyone already agrees.">
 <meta property="og:title" content="Vote on the list">
 <meta property="og:description" content="Which apps should work during school hours? Students, parents and teachers each pick, and you see where everyone agrees.">
-<meta property="og:image" content="https://brick.mridulmerges.ca/og.png">
+<meta property="og:image" content="https://guestlist.mridulmerges.ca/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#c2452d">
+<meta name="theme-color" content="#4f46e5">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <style>
@@ -34,7 +34,7 @@
 </head>
 <body>
 <main class="wrap">
-  <a class="back" href="./">Brick Mode</a>
+  <a class="back" href="./">Guest List</a>
 
   <div id="start" class="hidden">
     <h1>Vote on the list</h1>
@@ -42,7 +42,7 @@
     <section class="panel" style="margin-top:28px">
       <h2>Start a vote</h2>
       <label class="field" style="margin:10px 0 14px">Question (optional)<input type="text" id="title" maxlength="60" placeholder="What should work during school hours?"></label>
-      <button class="btn brick" id="create" type="button">Start a vote</button>
+      <button class="btn accent" id="create" type="button">Start a vote</button>
       <p class="err" id="createErr"></p>
     </section>
     <section class="panel">
@@ -69,7 +69,7 @@
       <div class="seg" role="group" aria-label="I am a" id="roles" style="margin-bottom:18px"></div>
       <p class="muted" style="margin:0 0 10px;font-size:14px">Which apps should work during school hours? Tap to let them in.</p>
       <div class="chips" id="apps" role="group" aria-label="Apps"></div>
-      <div class="row" style="margin-top:18px"><button class="btn brick" id="send" type="button" disabled>Send my list</button><span class="muted" id="sent" style="font-size:14px"></span></div>
+      <div class="row" style="margin-top:18px"><button class="btn accent" id="send" type="button" disabled>Send my list</button><span class="muted" id="sent" style="font-size:14px"></span></div>
       <p class="err" id="voteErr"></p>
     </section>
 
@@ -85,7 +85,7 @@
   <div id="missing" class="hidden">
     <h1>No vote with that code</h1>
     <p class="lede">Check the code and try again, or start a new one.</p>
-    <p><a class="btn brick" href="vote.html">Start a vote</a></p>
+    <p><a class="btn accent" href="vote.html">Start a vote</a></p>
   </div>
 
   <footer><p>Made by <a href="https://mridulmerges.ca">Mridul Sharma</a>. Votes are anonymous and one per device, so treat results as a conversation starter, not an election.</p></footer>

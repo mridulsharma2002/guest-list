@@ -69,12 +69,23 @@ function renderGuide() {
     ${allowed.length ? `${allowed.length} app${allowed.length > 1 ? 's' : ''} on the guest list.` : '<b style="color:var(--no)">Nothing is on the guest list yet.</b>'}</p>
     ${!allowed.includes('phone') ? '<p class="note warn">Phone isn\'t on your list. Emergency calls still work on every phone, but you won\'t be able to call anyone else.</p>' : ''}
     ${s.phone === 'iphone' ? iphoneSteps(allowed, others) : androidSteps(allowed, others)}
-    <h3 style="margin-top:18px">Then put the brick screen on your Home Screen</h3>
-    <p style="margin:4px 0 14px">Open the brick screen, then ${s.phone === 'iphone' ? `tap ${P('Share → Add to Home Screen')} in Safari` : `tap ${P('⋮ → Add to Home screen')} in Chrome`}. It shows a big clock and only your allowed buttons.</p>
-    <div class="row"><a class="btn brick" href="brick.html">Open the brick screen</a><a class="btn ghost" href="vote.html">Vote on the list instead</a></div>`;
+    <h3 style="margin-top:18px">Then put the school screen on your Home Screen</h3>
+    <p style="margin:4px 0 14px">Open the school screen, then ${s.phone === 'iphone' ? `tap ${P('Share → Add to Home Screen')} in Safari` : `tap ${P('⋮ → Add to Home screen')} in Chrome`}. It shows a big clock and only your allowed buttons.</p>
+    <div class="row"><a class="btn accent" href="school.html">Open the school screen</a><a class="btn ghost" href="ask.html">Try Study Buddy</a></div>`;
 }
 
-function update() { save(s); renderGuide(); }
+function renderTicket() {
+  const t = $('#ticket'); if (!t) return;
+  const ins = APPS.filter(a => s.apps.includes(a.id));
+  const outs = APPS.filter(a => !s.apps.includes(a.id) && a.group === 'fun');
+  const okTime = s.start && s.end && s.start !== s.end && s.days.length;
+  t.innerHTML = `<div class="th"><b>GUEST LIST</b><span>${okTime ? `${esc(fmtDays(s.days))} · ${fmtTime(s.start)} to ${fmtTime(s.end)}` : 'No hours yet'}</span></div>
+    <ul>${ins.map(a => `<li><span class="ck" aria-hidden="true">✓</span><span aria-hidden="true">${a.icon}</span>${esc(a.name)}</li>`).join('') || '<li class="muted">Nobody yet. Tap to add.</li>'}</ul>
+    ${outs.length ? `<p class="out">Waiting outside: ${outs.slice(0, 4).map(a => `<s>${esc(a.name)}</s>`).join(', ')}${outs.length > 4 ? ` and ${outs.length - 4} more` : ''}</p>` : ''}
+    <span class="edit">edit ↓</span>`;
+}
+
+function update() { save(s); renderGuide(); renderTicket(); }
 
 document.addEventListener('click', e => {
   const b = e.target.closest('button');
@@ -100,3 +111,4 @@ $('#cnum').addEventListener('input', e => { s.contact.number = e.target.value.re
 
 renderInputs();
 renderGuide();
+renderTicket();

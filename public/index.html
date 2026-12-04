@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Brick Mode</title>
-<meta name="description" content="Keep the phone, lose the apps. Pick your school hours and a guest list of apps, and get the exact steps to turn your phone into a brick for everything else.">
-<meta property="og:title" content="Brick Mode">
-<meta property="og:description" content="Keep the phone, lose the apps. Set up a school-hours guest list on your iPhone or Android in two minutes.">
-<meta property="og:image" content="https://brick.mridulmerges.ca/og.png">
+<title>Guest List</title>
+<meta name="description" content="Keep the phone, pick the guests. Choose your school hours and a short guest list of apps, get the exact steps for your phone, and ask a school-safe AI for help.">
+<meta property="og:title" content="Guest List">
+<meta property="og:description" content="Keep the phone, pick the guests. A school-hours guest list for your phone, plus a school-safe AI helper.">
+<meta property="og:image" content="https://guestlist.mridulmerges.ca/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#c2452d">
+<meta name="theme-color" content="#4f46e5">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -18,15 +18,15 @@
 <body>
 <main class="wrap">
   <a class="back" href="https://mridulmerges.ca">mridulmerges.ca</a>
-  <h1>Keep the phone.<br>Lose the apps.</h1>
-  <p class="lede">Instead of taking the whole phone away, give it a <strong>guest list</strong>. Calls, texts and maps get in. Everything else waits until the bell. Your phone already knows how to do this. This page shows you where.</p>
-
+  <h1>Keep the phone.<br>Pick the guests.</h1>
+  <p class="lede">Instead of taking the whole phone away, give it a <strong>guest list</strong>. Calls, texts and maps get in. Everything else waits outside until the bell.</p>
+  <a class="ticket" id="ticket" href="#setup" aria-label="Your guest list. Tap to edit."></a>
   <nav class="cards" aria-label="What you can do here">
-    <a class="card" href="#setup"><span class="k">1 · Two minutes</span><b>Set up school mode</b><span>Pick your hours and your guest list. Get the exact steps for your phone.</span></a>
-    <a class="card" href="brick.html"><span class="k">2 · Home screen</span><b>Open the brick screen</b><span>A big clock and only the buttons you allowed. Great for kids and grandparents too.</span></a>
-    <a class="card" href="vote.html"><span class="k">3 · Settle it</span><b>Vote on the list</b><span>Students, parents and teachers each pick. See where everyone already agrees.</span></a>
+    <a class="card" href="#setup"><span class="k">01 · Two minutes</span><b>Write your list</b><span>Pick your hours and apps. Get the exact steps for iPhone or Android.</span></a>
+    <a class="card" href="school.html"><span class="k">02 · Home screen</span><b>School screen</b><span>A big clock and only the buttons you allowed.</span></a>
+    <a class="card" href="ask.html"><span class="k">03 · Moderated AI</span><b>Study Buddy</b><span>An AI tutor that gives hints, not answers. Every question and answer is checked.</span></a>
+    <a class="card" href="vote.html"><span class="k">04 · Settle it</span><b>Vote on the list</b><span>Students, parents and teachers each pick. See where everyone agrees.</span></a>
   </nav>
-
   <section class="panel" id="setup" aria-labelledby="setup-h">
     <h2 id="setup-h">Set up school mode</h2>
     <p class="muted" style="margin:0 0 18px">Saved only on this device. Nothing leaves your phone.</p>
@@ -49,7 +49,7 @@
     </div>
 
     <div class="step"><span class="n">04</span><h3>One person to call <span class="muted" style="font-weight:400">(optional)</span></h3></div>
-    <p class="muted" style="margin:-4px 0 10px;font-size:14px">Gets a big button on the brick screen. Stays on this device.</p>
+    <p class="muted" style="margin:-4px 0 10px;font-size:14px">Gets a big button on the school screen. Stays on this device.</p>
     <div class="row" style="margin-bottom:6px;flex-wrap:nowrap">
       <label class="field" style="flex:1"><span>Name</span><input type="text" id="cname" placeholder="Mom" maxlength="24" autocomplete="off"></label>
       <label class="field" style="flex:1.3"><span>Number</span><input type="tel" id="cnum" placeholder="506 555 0100" maxlength="20" autocomplete="off"></label>

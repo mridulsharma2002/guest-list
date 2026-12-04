@@ -1,17 +1,21 @@
 {
-  "name": "brick-mode",
+  "name": "guest-list",
   "main": "src/worker.js",
   "compatibility_date": "2026-11-01",
   "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
   "durable_objects": { "bindings": [{ "name": "POLL", "class_name": "Poll" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Poll"] }],
-  "routes": [{ "pattern": "brick.mridulmerges.ca", "custom_domain": true }],
+  "ai": { "binding": "AI" },
+  "ratelimits": [{ "name": "ASK_LIMIT", "namespace_id": "4201", "simple": { "limit": 8, "period": 60 } }],
+  "routes": [{ "pattern": "guestlist.mridulmerges.ca", "custom_domain": true }],
   "observability": { "enabled": false },
   "env": {
     "dev": {
-      "name": "brick-mode-dev",
+      "name": "guest-list-dev",
       "durable_objects": { "bindings": [{ "name": "POLL", "class_name": "Poll" }] },
-      "routes": [{ "pattern": "brick-dev.mridulmerges.ca", "custom_domain": true }]
+      "ai": { "binding": "AI" },
+      "ratelimits": [{ "name": "ASK_LIMIT", "namespace_id": "4202", "simple": { "limit": 8, "period": 60 } }],
+      "routes": [{ "pattern": "guestlist-dev.mridulmerges.ca", "custom_domain": true }]
     }
   }
 }

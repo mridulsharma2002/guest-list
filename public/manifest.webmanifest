@@ -1,7 +1,7 @@
 {
-  "name": "Brick Mode",
-  "short_name": "Brick",
-  "start_url": "/brick.html",
+  "name": "Guest List",
+  "short_name": "Guest List",
+  "start_url": "/school.html",
   "display": "standalone",
   "background_color": "#0b0b0c",
   "theme_color": "#0b0b0c",

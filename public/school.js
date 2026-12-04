@@ -10,6 +10,7 @@ const isApple = /iPhone|iPad|Macintosh/.test(navigator.userAgent);
 const LINKS = {
   messages: { href: 'sms:', sub: 'Open Messages' },
   maps: { href: isApple ? 'maps://' : 'geo:0,0?q=', sub: isApple ? 'Open Apple Maps' : 'Open Maps' },
+  ai: { href: 'ask.html', sub: 'Moderated AI tutor', name: 'Study Buddy' },
 };
 
 function renderButtons() {
@@ -18,10 +19,10 @@ function renderButtons() {
   if (num.length >= 3 && s.apps.includes('phone')) {
     tiles.push(`<a class="big contact" href="tel:${esc(num)}"><span class="i" aria-hidden="true">📞</span><span>Call ${esc(s.contact.name || 'my person')}<small>${esc(s.contact.number)}</small></span></a>`);
   }
-  for (const id of ['messages', 'maps']) {
+  for (const id of ['messages', 'maps', 'ai']) {
     if (!s.apps.includes(id)) continue;
     const a = APPS.find(x => x.id === id);
-    tiles.push(`<a class="big" href="${LINKS[id].href}"><span class="i" aria-hidden="true">${a.icon}</span><span>${esc(a.name)}<small>${LINKS[id].sub}</small></span></a>`);
+    tiles.push(`<a class="big${id === 'ai' ? ' ai' : ''}" href="${LINKS[id].href}"><span class="i" aria-hidden="true">${a.icon}</span><span>${esc(LINKS[id].name || a.name)}<small>${LINKS[id].sub}</small></span></a>`);
   }
   $('#grid').innerHTML = tiles.join('');
   if (!tiles.length) $('#grid').outerHTML = `<p class="empty">No buttons yet. <a href="./#setup">Add Texts, Maps or a person to call</a>.</p>`;

@@ -18,7 +18,7 @@ export const APPS = [
   { id: 'instagram',  name: 'Instagram',    icon: '📸', group: 'fun' },
   { id: 'snapchat',   name: 'Snapchat',     icon: '👻', group: 'fun' },
   { id: 'games',      name: 'Games',        icon: '🎮', group: 'fun' },
-  { id: 'ai',         name: 'AI chatbot',   icon: '🤖', group: 'fun' },
+  { id: 'ai',         name: 'Study Buddy AI', icon: '🤖', group: 'tools' },
 ];
 
 export const APP_IDS = new Set(APPS.map(a => a.id));

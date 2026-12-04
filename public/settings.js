@@ -1,7 +1,7 @@
 // Your school-mode settings. Kept only in this browser (localStorage); nothing is sent anywhere.
 import { APPS, APP_IDS } from './apps.js';
 
-const KEY = 'brick.settings.v1';
+const KEY = 'guestlist.settings.v1';
 export const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
 export const DEFAULTS = {

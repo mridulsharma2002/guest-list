@@ -6,8 +6,8 @@ const show = id => ['start', 'poll', 'missing'].forEach(x => $('#' + x).classLis
 
 function voterId() {
   try {
-    let v = localStorage.getItem('brick.voter');
-    if (!v) { v = crypto.randomUUID(); localStorage.setItem('brick.voter', v); }
+    let v = localStorage.getItem('guestlist.voter');
+    if (!v) { v = crypto.randomUUID(); localStorage.setItem('guestlist.voter', v); }
     return v;
   } catch { return (window.__voter ||= crypto.randomUUID()); }
 }
