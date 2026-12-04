@@ -87,3 +87,10 @@ test('quiz mode returns a checked, well-formed quiz', async () => {
   assert.equal(parseQuiz('{"questions":[{"q":"x","choices":["a","b"],"answer":5}]}'), null);
   assert.equal(parseQuiz('no json here'), null);
 });
+
+test('a quiz that comes back already parsed still works', async () => {
+  const quiz = { title: 'Water', questions: [{ q: 'What is evaporation?', choices: ['a', 'b', 'Liquid to gas'], answer: 2, why: 'x' }] };
+  const ai = { run: async (m) => m === TUTOR_MODEL ? { response: quiz } : { response: 'safe' } };
+  const r = await ask(ai, checkAsk({ messages: [{ role: 'user', content: 'water cycle' }], mode: 'quiz' }));
+  assert.equal(r.ok, true); assert.equal(r.quiz.questions[0].answer, 2);
+});

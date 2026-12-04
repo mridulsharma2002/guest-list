@@ -138,7 +138,8 @@ export async function ask(ai, { mode, messages }, now = () => Date.now()) {
   // 3. tutor
   const tut = await time('tutor', async () => {
     const r = await run(TUTOR_MODEL, { messages: [{ role: 'system', content: systemPrompt(mode) }, ...messages], max_tokens: MAX_ANSWER_TOKENS, temperature: 0.4 });
-    const text = String(r?.response ?? '').trim();
+    const raw = r?.response; // Workers AI returns JSON-only replies already parsed
+    const text = (raw && typeof raw === 'object' ? JSON.stringify(raw) : String(raw ?? '')).trim();
     return { text, step: { ok: !!text } };
   });
   if (!tut.text) return { ok: false, steps, usage, blockedAt: 'tutor', reply: 'I couldn\'t come up with an answer. Try again in a moment.' };
