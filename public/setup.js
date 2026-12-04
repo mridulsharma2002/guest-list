@@ -1,5 +1,5 @@
 import { APPS } from './apps.js';
-import { load, save, DAY_NAMES, fmtTime, fmtDays } from './settings.js';
+import { load, save, DAY_NAMES, fmtTime, fmtDays, PRESETS } from './settings.js';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -19,7 +19,14 @@ function chip(label, pressed, attrs) {
   return `<button type="button" class="chip" aria-pressed="${pressed}" ${attrs}>${label}</button>`;
 }
 
+const PRESET_NOTES = {
+  homework: 'The evening block for homework. Study Buddy, a calculator and notes get in; everything else waits until you\'re done.',
+  school: 'Policy 311: phones stay silent in a designated area all day, so nothing gets in. 911 still works on every phone.',
+};
+
 function renderInputs() {
+  document.querySelectorAll('[data-preset]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.preset === s.preset)));
+  $('#presetNote').textContent = PRESET_NOTES[s.preset] || '';
   $('#start').value = s.start;
   $('#end').value = s.end;
   $('#days').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => chip(DAY_NAMES[d], s.days.includes(d), `data-day="${d}"`).replace('class="chip"', 'class="chip day"')).join('');
@@ -65,13 +72,13 @@ function renderGuide() {
   const phoneName = s.phone === 'iphone' ? 'iPhone' : 'Android';
   $('#guide').innerHTML = `
     <h2>Your steps for ${phoneName}</h2>
-    <p class="muted" style="margin:0">School mode ${okTime ? `runs <b style="color:var(--ink)">${esc(fmtDays(s.days))}, ${fmtTime(s.start)} to ${fmtTime(s.end)}</b>` : '<b style="color:var(--no)">needs a start time, an end time and at least one day</b>'}.
+    <p class="muted" style="margin:0">Focus mode ${okTime ? `runs <b style="color:var(--ink)">${esc(fmtDays(s.days))}, ${fmtTime(s.start)} to ${fmtTime(s.end)}</b>` : '<b style="color:var(--no)">needs a start time, an end time and at least one day</b>'}.
     ${allowed.length ? `${allowed.length} app${allowed.length > 1 ? 's' : ''} on the guest list.` : '<b style="color:var(--no)">Nothing is on the guest list yet.</b>'}</p>
-    ${!allowed.includes('phone') ? '<p class="note warn">Phone isn\'t on your list. Emergency calls still work on every phone, but you won\'t be able to call anyone else.</p>' : ''}
+    ${!allowed.includes('phone') && s.preset !== 'school' ? '<p class="note warn">Phone isn\'t on your list. Emergency calls still work on every phone, but you won\'t be able to call anyone else.</p>' : ''}
     ${s.phone === 'iphone' ? iphoneSteps(allowed, others) : androidSteps(allowed, others)}
-    <h3 style="margin-top:18px">Then put the school screen on your Home Screen</h3>
-    <p style="margin:4px 0 14px">Open the school screen, then ${s.phone === 'iphone' ? `tap ${P('Share → Add to Home Screen')} in Safari` : `tap ${P('⋮ → Add to Home screen')} in Chrome`}. It shows a big clock and only your allowed buttons.</p>
-    <div class="row"><a class="btn accent" href="school.html">Open the school screen</a><a class="btn ghost" href="ask.html">Try Study Buddy</a></div>`;
+    <h3 style="margin-top:18px">Then put the focus screen on your Home Screen</h3>
+    <p style="margin:4px 0 14px">Open the focus screen, then ${s.phone === 'iphone' ? `tap ${P('Share → Add to Home Screen')} in Safari` : `tap ${P('⋮ → Add to Home screen')} in Chrome`}. It shows a big clock and only your allowed buttons.</p>
+    <div class="row"><a class="btn accent" href="focus.html">Open the focus screen</a><a class="btn ghost" href="ask.html">Try Study Buddy</a></div>`;
 }
 
 function renderTicket() {
@@ -98,6 +105,9 @@ document.addEventListener('click', e => {
     const a = b.dataset.app;
     s.apps = s.apps.includes(a) ? s.apps.filter(x => x !== a) : [...s.apps, a];
     b.setAttribute('aria-pressed', String(s.apps.includes(a)));
+  } else if (b.dataset.preset) {
+    s = { ...s, ...structuredClone(PRESETS[b.dataset.preset]), preset: b.dataset.preset };
+    renderInputs();
   } else if (b.dataset.phone) {
     s.phone = b.dataset.phone;
     document.querySelectorAll('[data-phone]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));

@@ -4,11 +4,17 @@ import { APPS, APP_IDS } from './apps.js';
 const KEY = 'guestlist.settings.v1';
 export const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
+// Two starting points. New Brunswick's Policy 311 makes the school day phone-free, so the school
+// preset lets nothing in (the phone sits silent in the classroom's designated area). Homework time
+// is where families set the rules, so that's the default.
+export const PRESETS = {
+  homework: { start: '18:00', end: '20:00', days: [0, 1, 2, 3, 4], apps: ['phone', 'messages', 'calculator', 'notes', 'ai'] },
+  school: { start: '08:30', end: '15:00', days: [1, 2, 3, 4, 5], apps: [] },
+};
+
 export const DEFAULTS = {
-  start: '08:30',
-  end: '15:00',
-  days: [1, 2, 3, 4, 5],
-  apps: APPS.filter(a => a.default).map(a => a.id),
+  preset: 'homework',
+  ...PRESETS.homework,
   phone: /android/i.test(globalThis.navigator?.userAgent || '') ? 'android' : 'iphone',
   contact: { name: '', number: '' },
 };
@@ -31,7 +37,7 @@ export function save(s) {
 
 const mins = hhmm => { const [h, m] = String(hhmm).split(':').map(Number); return h * 60 + m; };
 
-// Is school mode on at this moment? Handles windows that cross midnight (e.g. 22:00 to 07:00).
+// Is focus mode on at this moment? Handles windows that cross midnight (e.g. 22:00 to 07:00).
 export function isOn(s, now = new Date()) {
   const a = mins(s.start), b = mins(s.end), t = now.getHours() * 60 + now.getMinutes();
   if (a === b) return false;

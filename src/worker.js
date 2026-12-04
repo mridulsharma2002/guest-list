@@ -4,6 +4,7 @@
 import { DurableObject } from 'cloudflare:workers';
 import { newCode, normCode, cleanTitle, checkVote, tally, MAX_VOTERS } from './poll.js';
 import { checkAsk, ask, demoAI } from './ask.js';
+import { reserve, settle, neuronsFor, WORST_PER_ASK, FREE_DAILY } from './budget.js';
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status,
@@ -24,13 +25,28 @@ export default {
       const chk = checkAsk(await req.json().catch(() => null));
       if (!chk.ok) return json({ error: chk.error }, 400);
       const demo = !env.AI;
+      if (demo) { demoAI.delay = 250; return json({ ...(await ask(demoAI, chk)), demo }); } // local dev: canned answers
+
+      // Zero-cost guard: reserve the worst case before touching the AI, settle with the real cost after.
+      const cap = Math.min(Number(env.AI_DAILY_NEURONS) || 0, FREE_DAILY);
+      const meter = env.BUDGET.get(env.BUDGET.idFromName('daily'));
+      const r = await meter.take(cap, WORST_PER_ASK);
+      if (!r.ok) return json({ ok: false, blockedAt: 'budget', steps: [], demo: false,
+        reply: 'Study Buddy has used up its free AI time for today. It comes back at 8 PM Atlantic (midnight UTC). The rest of Guest List still works.' });
+      let out, actual = WORST_PER_ASK;
       try {
-        if (demo) demoAI.delay = 250; // feel like the real thing in local dev
-        return json({ ...(await ask(env.AI || demoAI, chk)), demo });
+        out = await ask(env.AI, chk);
+        const n = out.usage.map(u => neuronsFor(u.model, u.usage));
+        if (n.length && n.every(x => x != null)) actual = n.reduce((a, b) => a + b, 0);
       } catch (e) {
         console.error('ask failed', e?.message);
-        return json({ error: 'The AI is busy right now. Try again in a moment.' }, 503);
+        out = null;
+      } finally {
+        await meter.done(WORST_PER_ASK, actual);
       }
+      if (!out) return json({ error: 'The AI is busy right now. Try again in a moment.' }, 503);
+      const { usage, ...pub } = out;
+      return json({ ...pub, demo: false });
     }
 
     if (url.pathname === '/api/polls' && req.method === 'POST') {
@@ -96,5 +112,18 @@ export class Poll extends DurableObject {
     }
     this.sql.exec(`INSERT OR REPLACE INTO votes VALUES (?, ?, ?, ?)`, voter, role, JSON.stringify(apps), Date.now());
     return this.results(voter);
+  }
+}
+
+// One tiny counter for the whole site: how many AI neurons we've used today (UTC).
+export class Budget extends DurableObject {
+  async load() { return (await this.ctx.storage.get('s')) || { day: '', used: 0 }; }
+  async take(cap, amount) {
+    const r = reserve(await this.load(), cap, amount);
+    await this.ctx.storage.put('s', r.state);
+    return { ok: r.ok, left: Math.round(r.left) };
+  }
+  async done(reserved, actual) {
+    await this.ctx.storage.put('s', settle(await this.load(), reserved, actual));
   }
 }

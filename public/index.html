@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Guest List</title>
-<meta name="description" content="Keep the phone, pick the guests. Choose your school hours and a short guest list of apps, get the exact steps for your phone, and ask a school-safe AI for help.">
+<meta name="description" content="School is phone-free in New Brunswick. Guest List helps with the other half: a guest list of apps for homework time, the exact phone settings, and a moderated AI study buddy.">
 <meta property="og:title" content="Guest List">
-<meta property="og:description" content="Keep the phone, pick the guests. A school-hours guest list for your phone, plus a school-safe AI helper.">
+<meta property="og:description" content="A homework-time guest list for your phone, plus a moderated AI study buddy that makes review feel like a game.">
 <meta property="og:image" content="https://guestlist.mridulmerges.ca/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#4f46e5">
@@ -17,19 +17,25 @@
 </head>
 <body>
 <main class="wrap">
-  <a class="back" href="https://mridulmerges.ca">mridulmerges.ca</a>
-  <h1>Keep the phone.<br>Pick the guests.</h1>
-  <p class="lede">Instead of taking the whole phone away, give it a <strong>guest list</strong>. Calls, texts and maps get in. Everything else waits outside until the bell.</p>
+  <div class="topbar"><a class="back" href="https://mridulmerges.ca">mridulmerges.ca</a><button type="button" class="link" id="obOpen">How it works</button></div>
+  <p class="you hidden" id="you"></p>
+  <h1>Phones off at school.<br>A guest list for homework.</h1>
+  <p class="lede">New Brunswick's school day is now phone-free. The minister said <a href="#policy">parents at home</a> make the biggest difference, so Guest List helps with the other half: pick the few apps that get in during <strong>homework time</strong>, and make studying something you actually want to open.</p>
   <a class="ticket" id="ticket" href="#setup" aria-label="Your guest list. Tap to edit."></a>
   <nav class="cards" aria-label="What you can do here">
-    <a class="card" href="#setup"><span class="k">01 · Two minutes</span><b>Write your list</b><span>Pick your hours and apps. Get the exact steps for iPhone or Android.</span></a>
-    <a class="card" href="school.html"><span class="k">02 · Home screen</span><b>School screen</b><span>A big clock and only the buttons you allowed.</span></a>
-    <a class="card" href="ask.html"><span class="k">03 · Moderated AI</span><b>Study Buddy</b><span>An AI tutor that gives hints, not answers. Every question and answer is checked.</span></a>
+    <a class="card" href="#setup"><span class="k">01 · Two minutes</span><b>Write your list</b><span>Pick homework hours and apps. Get the exact steps for iPhone or Android.</span></a>
+    <a class="card" href="focus.html"><span class="k">02 · Home screen</span><b>Focus screen</b><span>A big clock and only the buttons you allowed.</span></a>
+    <a class="card" href="ask.html"><span class="k">03 · Moderated AI</span><b>Study Buddy</b><span>Hints, not answers. Quiz me rounds with points and a streak. Every message is checked.</span></a>
     <a class="card" href="vote.html"><span class="k">04 · Settle it</span><b>Vote on the list</b><span>Students, parents and teachers each pick. See where everyone agrees.</span></a>
   </nav>
   <section class="panel" id="setup" aria-labelledby="setup-h">
-    <h2 id="setup-h">Set up school mode</h2>
-    <p class="muted" style="margin:0 0 18px">Saved only on this device. Nothing leaves your phone.</p>
+    <h2 id="setup-h">Write your list</h2>
+    <p class="muted" style="margin:0 0 14px">Saved only on this device. Nothing leaves your phone.</p>
+    <div class="seg" role="group" aria-label="Which list?" id="presets" style="margin-bottom:8px">
+      <button type="button" data-preset="homework">Homework time</button>
+      <button type="button" data-preset="school">School day</button>
+    </div>
+    <p class="muted" id="presetNote" style="margin:0 0 18px;font-size:14px"></p>
 
     <div class="step"><span class="n">01</span><h3>When</h3></div>
     <div class="row" style="margin:0 0 10px">
@@ -39,7 +45,7 @@
     <div class="chips" id="days" role="group" aria-label="Days" style="margin-bottom:22px"></div>
 
     <div class="step"><span class="n">02</span><h3>The guest list</h3></div>
-    <p class="muted" style="margin:-4px 0 10px;font-size:14px">Tap to let an app in. Green means it works during school mode.</p>
+    <p class="muted" style="margin:-4px 0 10px;font-size:14px">Tap to let an app in. Green means it works during focus mode.</p>
     <div class="chips" id="apps" role="group" aria-label="Allowed apps" style="margin-bottom:22px"></div>
 
     <div class="step"><span class="n">03</span><h3>Your phone</h3></div>
@@ -49,7 +55,7 @@
     </div>
 
     <div class="step"><span class="n">04</span><h3>One person to call <span class="muted" style="font-weight:400">(optional)</span></h3></div>
-    <p class="muted" style="margin:-4px 0 10px;font-size:14px">Gets a big button on the school screen. Stays on this device.</p>
+    <p class="muted" style="margin:-4px 0 10px;font-size:14px">Gets a big button on the focus screen. Stays on this device.</p>
     <div class="row" style="margin-bottom:6px;flex-wrap:nowrap">
       <label class="field" style="flex:1"><span>Name</span><input type="text" id="cname" placeholder="Mom" maxlength="24" autocomplete="off"></label>
       <label class="field" style="flex:1.3"><span>Number</span><input type="tel" id="cnum" placeholder="506 555 0100" maxlength="20" autocomplete="off"></label>
@@ -58,11 +64,53 @@
 
   <section class="panel guide" id="guide" aria-live="polite"></section>
 
+  <section class="panel" id="policy">
+    <h2>How this fits New Brunswick's rules</h2>
+    <p style="margin:0 0 10px">Guest List follows the province's updated <b>Policy 311</b> (Responsible Use of Digital Technology). It doesn't try to get around it.</p>
+    <ul class="facts">
+      <li><b>Grades K to 8:</b> since September 2026, phones stay silent in a designated area all day, recess and lunch included.</li>
+      <li><b>Grades 9 to 12:</b> the same from <b>February 1, 2027</b>, breaks and lunch included.</li>
+      <li><b>Learning:</b> screen time at school must be educational and tied to the curriculum. High schoolers can bring a laptop or tablet when a teacher allows it.</li>
+      <li><b>Exceptions:</b> documented medical, accessibility or accommodation needs.</li>
+    </ul>
+    <p style="margin:12px 0 0">So the <b>School day</b> list is empty: nothing gets in. Guest List is mostly for <b>homework time</b>, which is exactly where the minister asked families to help. Study Buddy is a learning tool with no social media and no sign-in, so it also works on a school computer.</p>
+    <p class="note">Source: <a href="https://www.gnb.ca/en/topic/education-training/k-12/screen-time-cellphones.html" rel="noopener">gnb.ca, Screen time and cellphones</a> and the <a href="https://www.gnb.ca/en/news/n-b.2026.08.government-introduces-measures-reduce-classroom-distractions.html" rel="noopener">August 28, 2026 news release</a>. Check with your school for how families reach students during the day.</p>
+  </section>
+
+  <section class="panel" id="how">
+    <h2>Who decides the list?</h2>
+    <p style="margin:0 0 4px"><b>At school, the school does:</b> Policy 311 says phones stay put away. <b>At home, whoever holds the phone's Screen Time passcode does.</b> Usually that's a parent, or a student doing it for themselves. Teachers can't change anyone's phone, but they can start a vote so families agree on a list.</p>
+    <div class="flow" aria-label="Who decides the list">
+      <div class="who"><span>🎒 Students</span><span>👪 Parents</span><span>🍎 Teachers</span></div>
+      <div class="arrow">↓ <em>optional: vote together</em></div>
+      <div class="box">📝 <b>One agreed list</b> <span>calls, texts, maps…</span></div>
+      <div class="arrow">↓</div>
+      <div class="box key">🔒 <b>The passcode holder</b> <span>types it into Screen Time</span></div>
+      <div class="arrow">↓</div>
+      <div class="box">📱 <b>The phone</b> <span>blocks everything else until homework time ends</span></div>
+    </div>
+    <details class="tech">
+      <summary>Under the hood (for the technical folks)</summary>
+      <div class="arch" aria-label="Architecture">
+        <div class="node"><b>Your browser</b><span>Static pages. Your settings and saved contact stay in localStorage.</span></div>
+        <div class="arrow">↓ only votes and Study Buddy questions</div>
+        <div class="node accent"><b>Cloudflare Worker</b><span>Serves the pages, checks every request, rate limits 8 AI questions a minute per person.</span></div>
+        <div class="arrow">↓</div>
+        <div class="row3">
+          <div class="node"><b>Durable Object</b><span>One per vote (SQLite). Anonymous role + apps.</span></div>
+          <div class="node"><b>Durable Object</b><span>Daily AI meter. The zero-cost guard.</span></div>
+          <div class="node"><b>Workers AI</b><span>Llama Guard 3 checks. Llama 3.3 70B tutors.</span></div>
+        </div>
+      </div>
+      <p class="note"><b>Free by design.</b> Cloudflare gives 10,000 free AI "neurons" a day. The Worker reserves the worst-case cost of each question before it runs and stops at a daily cap below that (one question costs about 40, at most 220). When the cap is hit, Study Buddy rests until midnight UTC instead of anything ever being billed.</p>
+    </details>
+  </section>
+
   <section class="panel">
     <h2>Why a guest list beats a ban list</h2>
     <p style="margin:0">Trying to list every bad app never ends. A new one comes out every week. A guest list flips it: <strong>everything is blocked unless it's on the list</strong>. Software people call this an <em>allowlist</em>, and it's how most security works.</p>
     <div class="code" aria-label="Pseudocode">when an app opens:
-    if it's school hours
+    if it's homework time
        and app is not on the list:
         block it
     else:
@@ -75,6 +123,13 @@
     <p>Menus move around between phone models and software versions. If a step doesn't match, search your Settings for the bold word.</p>
   </footer>
 </main>
+<div class="ob hidden" id="ob" role="dialog" aria-modal="true" aria-labelledby="obTitle">
+  <div class="ob-card">
+    <div class="ob-top"><div class="dots" id="obDots"></div><button type="button" class="link" id="obSkip">Skip</button></div>
+    <div id="obBody"></div>
+  </div>
+</div>
 <script type="module" src="setup.js"></script>
+<script type="module" src="onboard.js"></script>
 </body>
 </html>

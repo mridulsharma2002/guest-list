@@ -20,7 +20,7 @@ test('requests are validated and trimmed', () => {
   const long = Array.from({ length: 30 }, (_, i) => ({ role: i % 2 ? 'assistant' : 'user', content: 'q' + i }));
   long.push({ role: 'user', content: 'last' });
   const r = checkAsk({ messages: long, mode: 'explain' });
-  assert.equal(r.ok, true); assert.equal(r.mode, 'explain'); assert.equal(r.messages.length, 16); assert.equal(r.messages.at(-1).content, 'last');
+  assert.equal(r.ok, true); assert.equal(r.mode, 'explain'); assert.equal(r.messages.length, 6); assert.equal(r.messages.at(-1).content, 'last');
   assert.equal(checkAsk({ messages: [{ role: 'user', content: 'hi' }], mode: 'whatever' }).mode, 'hint');
 });
 
@@ -77,4 +77,13 @@ test('an unsafe answer is caught on the way out', async () => {
 test('the tutor prompt changes with the mode', () => {
   assert.match(systemPrompt('hint'), /never give the final answer/);
   assert.match(systemPrompt('explain'), /Explain mode/);
+});
+
+test('quiz mode returns a checked, well-formed quiz', async () => {
+  const { parseQuiz } = await import('../src/ask.js');
+  const r = await ask(demoAI, checkAsk({ messages: [{ role: 'user', content: 'French verbs' }], mode: 'quiz' }));
+  assert.equal(r.ok, true); assert.equal(r.quiz.questions.length, 3); assert.equal(r.steps.length, 4);
+  assert.equal(parseQuiz('Sure! {"questions":[{"q":"x","choices":["a","b"],"answer":1}]} hope it helps').questions[0].answer, 1);
+  assert.equal(parseQuiz('{"questions":[{"q":"x","choices":["a","b"],"answer":5}]}'), null);
+  assert.equal(parseQuiz('no json here'), null);
 });

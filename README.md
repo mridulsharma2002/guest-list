@@ -1,11 +1,11 @@
 # Guest List
 
-**Keep the phone. Pick the guests.** A school-hours guest list for your phone, made after the New Brunswick high school phone ban walkouts (November 2026).
+**Phones off at school. A guest list for homework.** New Brunswick's updated Policy 311 makes the school day phone-free (K-8 since September 2026, grades 9-12 from February 1, 2027). Guest List helps with the other half: a homework-time guest list of apps, the exact phone settings, and Study Buddy, a moderated AI tutor that turns review into a quick game.
 
 Live (planned): https://guestlist.mridulmerges.ca · Dev: https://guestlist-dev.mridulmerges.ca
 
-- **Set up school mode.** Pick your hours and a guest list of apps (calls, texts, maps…). The page writes the exact steps for iPhone (Screen Time Downtime + Always Allowed) or Android (Focus mode, Family Link).
-- **School screen.** A calm home-screen page: big clock, school mode status, and only the buttons you allowed. One saved person to call, Texts, Maps, and press-and-hold to call 911. Works for kids and grandparents too.
+- **Set up focus mode.** Pick your hours and a guest list of apps (calls, texts, maps…). The page writes the exact steps for iPhone (Screen Time Downtime + Always Allowed) or Android (Focus mode, Family Link).
+- **Focus screen.** A calm home-screen page: big clock, focus mode status, and only the buttons you allowed. One saved person to call, Texts, Maps, and press-and-hold to call 911. Works for kids and grandparents too.
 - **Study Buddy, a moderated AI.** A tutor that gives hints, not answers. Every message passes four checks: personal info is stopped on the server before any model sees it, a safety model (Llama Guard 3) checks the question, the tutor answers, and the safety model checks the answer too. Self-harm gets support info (988, Kids Help Phone) instead of a refusal. Nothing is stored.
 - **Vote on the list.** Start a vote, share the link, and students, parents and teachers each pick their apps. The page shows where every group already agrees.
 
@@ -33,6 +33,10 @@ ask(question):
 ```
 
 The moderation policy is a list too: violence, crime, weapons, hate, sexual content and self-harm are blocked; health, law, elections and copyright questions are flagged but allowed (`ALLOWED_CATEGORIES` in `src/ask.js`).
+
+## Free by design
+
+Workers AI gives an account 10,000 free neurons a day (reset 00:00 UTC). A Durable Object (`Budget`) meters our own use: each question reserves its worst-case cost (220 neurons, guaranteed by capped history and a 300-token answer limit, see `test/budget.test.js`) before any model runs, then settles with the real cost from token usage. Daily caps are 7,000 (prod) + 1,500 (dev), under the free allowance. When the cap is hit, Study Buddy rests until midnight UTC; nothing else stops working.
 
 ## Honest limits
 
