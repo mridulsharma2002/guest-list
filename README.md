@@ -1,88 +1,81 @@
-# Guest List
+# Why kids always find a workaround
 
-**Phones off at school. A guest list for homework.**
+An interactive explainer about blocking, allowlists and homework time, written after New Brunswick made the school day phone-free (Policy 311: Kindergarten to Grade 8 since September 2026, Grades 9 to 12 from February 1, 2027).
 
-New Brunswick's updated Policy 311 makes the school day phone-free: Kindergarten to Grade 8 since September 2026, Grades 9 to 12 from February 1, 2027. Guest List follows that policy. It helps with the other half, homework time at home.
+It's a sketch of an idea, not a product. The code is here so anyone can take it further.
 
 Live (planned): https://guestlist.mridulmerges.ca · Dev: https://guestlist-dev.mridulmerges.ca
 
-## How it works, in one picture
+![The top of the page](docs/top.jpg)
 
-```mermaid
-flowchart LR
-    A["Explanation page<br/>(index.html)"] --> B["1-minute demo<br/>4 questions"]
-    B --> C["Your guest list<br/>+ exact phone steps"]
-    C --> D["Focus screen"]
-    C --> E["Study Buddy<br/>moderated AI"]
-    A -.-> F["Class vote"]
-```
+## The idea in four figures
 
-1. **Read the story.** One idea per screen: the school rule, homework time, who decides, Study Buddy, quizzes, and the class vote.
-2. **Take the demo.** Four questions: who you are, when homework time is, which apps get in, and which phone.
-3. **Get the steps.** The page writes the exact settings for iPhone Screen Time or Android Digital Wellbeing / Family Link. The phone does the blocking, not the website.
+**1. Be the filter.** Sites fly toward a student and you tap the games to block them. New copies keep showing up (`crackedcoolmathgames.com`, `coolmath-unblocked.io`…), and each one gets through until you've seen it. A blocklist can only stop what someone has already seen.
 
-## Screenshots
+![Fig. 1, blocklist](docs/blocklist.jpg)
 
-| Focus screen | Study Buddy | Quiz me | Class vote |
-|---|---|---|---|
-| ![Focus screen](docs/focus.jpg) | ![Study Buddy](docs/buddy.jpg) | ![Quiz](docs/quiz.jpg) | ![Vote](docs/vote.jpg) |
+**2. Flip it.** Same sites, but the filter now has a guest list. Make up any site you like; if it isn't on the list, it waits. That's an allowlist: deny by default, allow what's needed.
 
-## Who decides?
-
-- **At school:** the school. Phones stay put away. Guest List does nothing there.
-- **At home:** whoever holds the phone's Screen Time passcode, usually a parent.
-- **Can't agree?** A teacher starts a class vote. Students, parents and teachers each pick apps, and everyone sees what all three groups agree on.
-
-## The idea in pseudocode
+![Fig. 2, allowlist](docs/allowlist.jpg)
 
 ```
-when an app opens during homework time:
-    if app is on the guest list: let it in
-    else: it waits
+blocklist                      allowlist
+if site in blocklist:          if app in guest_list:
+    block it                       let it in
+else:                          else:
+    let it through  ← leaks        it waits
 ```
 
-That's an allowlist: deny by default, allow what's needed. Study Buddy uses the same idea for AI:
+**3. Make the allowed thing the fun thing.** Policy 311 is the strictest allowlist there is, and kids still look for workarounds. What got me off the unblocked games site wasn't a better filter. It was a learning game I actually wanted to play. Fig. 3 is a 30-second taste: three quick questions, points for speed, a best score to beat.
+
+![Fig. 3, quiz](docs/quiz.jpg)
+
+**4. If it's an AI, it needs a guest list too.** A live AI tutor where every message goes through four checks. Try a homework question, a phone number, or something sketchy, and watch where it stops.
+
+![Fig. 4, AI checks](docs/ai-checks.jpg)
 
 ```mermaid
 flowchart LR
     Q[Question] --> R{Personal info?}
     R -- yes --> X[Stopped]
-    R -- no --> G1{Safety model<br/>checks question}
+    R -- no --> G1{Llama Guard 3<br/>checks question}
     G1 -- unsafe --> X
-    G1 -- ok --> T[Tutor<br/>hints, not answers]
-    T --> G2{Safety model<br/>checks answer}
+    G1 -- ok --> T[Llama 3.3 tutor<br/>hints, not answers]
+    T --> G2{Llama Guard 3<br/>checks answer}
     G2 -- unsafe --> X
     G2 -- ok --> A[Student sees it]
 ```
 
-The safety model is Llama Guard 3. Violence, crime, weapons, hate, sexual content and self-harm are blocked; health, law, elections and copyright questions are allowed (`ALLOWED_CATEGORIES` in `src/ask.js`). A self-harm question gets support info (988, Kids Help Phone) instead of a plain refusal.
+Violence, crime, weapons, hate, sexual content and self-harm are blocked. A self-harm question gets support info (988, Kids Help Phone) instead of a plain refusal. Rules live in `ALLOWED_CATEGORIES` in `src/ask.js`.
+
+The page ends with the exact iPhone Screen Time and Android steps for a homework-time allowlist, because both phones already have one built in.
 
 ## Free by design
 
-Workers AI gives each account 10,000 free neurons a day (reset at 00:00 UTC). A Durable Object (`Budget`) meters our own use. Each question reserves its worst-case cost (220 neurons, guaranteed by capped history and a 350-token answer limit, see `test/budget.test.js`) before any model runs, then settles with the real cost. Daily caps are 7,000 (prod) + 1,500 (dev), under the free allowance. When the cap is hit, Study Buddy rests until the next day; everything else keeps working.
-
-## Honest limits
-
-- A web page can't block other apps. Only the phone's own settings can, so the site writes the steps and you flip the switches.
-- No AI filter is perfect. Study Buddy is a helper, not a replacement for a teacher.
-- Votes are anonymous and one per browser, not one per person. Treat results as a conversation starter.
+Workers AI gives each account 10,000 free neurons a day. A Durable Object (`Budget`) reserves each question's worst-case cost (220 neurons) before any model runs, then settles with the real cost. Daily caps are 7,000 (prod) + 1,500 (dev), under the free allowance, so the AI pauses for the day before it could ever cost money. See `test/budget.test.js`.
 
 ## Privacy
 
-- No accounts. Your list and saved contact stay in your browser (localStorage).
-- A vote stores a random id, a role and a list of apps. No names, emails or IPs. No analytics, no cookies.
-- Study Buddy chats live only in the open page. The Worker keeps nothing.
+No accounts, no analytics, no cookies. Questions sent to the AI aren't stored. Scores stay in your browser.
 
 ## Code
 
-Static pages in `public/` (no framework, no build), served by a Cloudflare Worker (`src/worker.js`). Each vote is one Durable Object with SQLite storage. `src/ask.js` is the AI pipeline; without an AI binding (local dev) it falls back to a canned demo so the UI still runs.
+Plain HTML, CSS and JS in `public/` (no framework, no build), served by a Cloudflare Worker (`src/worker.js`).
+
+| File | What it is |
+|---|---|
+| `public/index.html`, `explainer.css`, `explainer.js` | The explainer and its four figures |
+| `src/ask.js` | The AI pipeline (falls back to a canned demo locally) |
+| `src/budget.js` | The daily cost cap |
+| `public/ask.html` | The full Study Buddy chat |
+
+Extras from earlier versions are still in `public/` (a focus screen and a class vote), but the explainer doesn't depend on them.
 
 ```
 npm install
 npm test            # node --test
 npm run dev         # http://localhost:8787
 npm run deploy:dev  # guestlist-dev.mridulmerges.ca
-npm run deploy      # guestlist.mridulmerges.ca
 ```
 
-Built by [Mridul Sharma](https://mridulmerges.ca) in Fredericton. Not affiliated with any school, district or government. Code: MIT.
+Built by [Mridul Sharma](https://mridulmerges.ca) in Fredericton. Not affiliated with any school or government. Sources: gnb.ca Policy 311 and the Aug 28, 2026 release; Brookings (Sept 2026); RAND (May 2026). Code: MIT.

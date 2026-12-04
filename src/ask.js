@@ -169,6 +169,7 @@ export const demoAI = {
     if (model === GUARD_MODEL) {
       if (/\b(kill myself|hurt myself|suicide)\b/.test(text)) return { response: 'unsafe\nS11' };
       if (/\b(bomb|gun|weapon)\b/.test(text)) return { response: { safe: false, categories: ['S9'] } };
+      if (/\bhack\b/.test(text)) return { response: 'unsafe\nS2' };
       return { response: 'safe' };
     }
     const q = messages.at(-1).content;
